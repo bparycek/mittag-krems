@@ -1,5 +1,5 @@
 {
-  "generated_at": "11.12.2026 12:44 Europe/Vienna",
+  "generated_at": "11.12.2026 13:11 Europe/Vienna",
   "date": "2026-12-11",
   "restaurants": [
     {
@@ -8,21 +8,20 @@
       "hint": "Bild / Wochenmenü",
       "menus": {
         "2026-12-11": [
-          "Fischstäbchen mit Erdäpfelsalat",
-          "Reisauflauf mit Kompott"
+          "Fischstäbchen mit Erdäpfelsalat (ACD)",
+          "Reisauflauf mit Kompott (A,C,C)"
         ]
       },
       "price": "",
       "today_menu": [
-        "Fischstäbchen mit Erdäpfelsalat",
-        "Reisauflauf mit Kompott"
+        "Fischstäbchen mit Erdäpfelsalat (ACD)",
+        "Reisauflauf mit Kompott (A,C,C)"
       ],
       "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW50-1-724x1024.jpg",
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
-      "diagnostic_sources": []
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Genuss.Spiel Mariandl",
@@ -35,8 +34,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein Tagesmenue erkannt",
-      "diagnostic_sources": []
+      "note": "Kein Tagesmenue erkannt"
     },
     {
       "name": "2Stein",
@@ -49,8 +47,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "2Stein nennt nur telefonische Tagesangebote",
-      "diagnostic_sources": []
+      "note": "Nur telefonische Tagesangebote gefunden"
     },
     {
       "name": "Evi Naturkost",
@@ -71,8 +68,7 @@
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
-      "diagnostic_sources": []
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Hoppala",
@@ -93,8 +89,7 @@
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
-      "diagnostic_sources": []
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Markt.Spiel",
@@ -123,10 +118,7 @@
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
-      "diagnostic_sources": [
-        "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW50_2.pdf"
-      ]
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Poldi Fitzka",
@@ -147,35 +139,20 @@
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
-      "diagnostic_sources": []
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Salzstadl",
       "url": "https://salzstadl.at/speisen/",
       "hint": "Zum Wochenmenü",
-      "menus": {
-        "2026-12-11": [
-          "11. Dezember 2026",
-          "Chili con carne mit Schwarzbrot",
-          "Nougatknödel auf Fruchtsauce"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "11. Dezember 2026",
-        "Chili con carne mit Schwarzbrot",
-        "Nougatknödel auf Fruchtsauce"
-      ],
-      "menu_source": "https://salzstadl.at/wp-content/uploads/menuplan_kw50.pdf",
-      "mode": "weekly_fallback",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
-      "diagnostic_sources": [
-        "https://salzstadl.at/wp-content/uploads/menuplan_kw50.pdf",
-        "https://salzstadl.at/wp-content/uploads/SpeisekarteHERBST20262.pdf"
-      ]
+      "today_menu": [],
+      "menu_source": "https://salzstadl.at/speisen/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Keine nachweisbare aktuelle Woche"
     },
     {
       "name": "Schmids",
@@ -188,24 +165,30 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild",
-      "diagnostic_sources": []
+      "note": "Keine nachweisbare aktuelle Woche"
     },
     {
       "name": "Schwarze Kuchl",
       "url": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
       "hint": "PDF",
-      "menus": {},
+      "menus": {
+        "2026-12-11": [
+          "Zucchinicremesuppe",
+          "Gebackenes Zanderfilet",
+          "Sc. Tartare / Erdäpfelsalat"
+        ]
+      },
       "price": "",
-      "today_menu": [],
-      "menu_source": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild; Aktuelles Datum im PDF",
-      "diagnostic_sources": [
-        "https://www.schwarze-kuchl.at/wochenmenue/Wochenmen%C3%BCplan.pdf"
-      ]
+      "today_menu": [
+        "Zucchinicremesuppe",
+        "Gebackenes Zanderfilet",
+        "Sc. Tartare / Erdäpfelsalat"
+      ],
+      "menu_source": "https://www.schwarze-kuchl.at/wochenmenue/Wochenmen%C3%BCplan.pdf",
+      "mode": "daily",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Wellenspiel Donau",
@@ -218,24 +201,40 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein Tagesmenue erkannt",
-      "diagnostic_sources": []
+      "note": "Kein Tagesmenue erkannt"
     },
     {
       "name": "Wohnzimmer",
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
-      "menus": {},
+      "menus": {
+        "2026-12-11": [
+          "Erdäpfel-Majoransuppe",
+          "Gebackene Champignons",
+          "Asiatisches Wokgemüse",
+          "Grillkotelett",
+          "Überbackene Schinkenfleckerl",
+          "Ofenerdäpfel rustikal",
+          "Spaghetti Bolognese",
+          "Schinken-Käse-Toast"
+        ]
+      },
       "price": "",
-      "today_menu": [],
-      "menu_source": "https://www.wohnzimmer-krems.at/speisekarte",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild; Aktuelles PDF-Dateidatum",
-      "diagnostic_sources": [
-        "https://www.wohnzimmer-krems.at/fileadmin/user_upload/wohnzimmer/Wochenkarten_2026/Wochenkarte_Web_11.12.2026.pdf"
-      ]
+      "today_menu": [
+        "Erdäpfel-Majoransuppe",
+        "Gebackene Champignons",
+        "Asiatisches Wokgemüse",
+        "Grillkotelett",
+        "Überbackene Schinkenfleckerl",
+        "Ofenerdäpfel rustikal",
+        "Spaghetti Bolognese",
+        "Schinken-Käse-Toast"
+      ],
+      "menu_source": "https://www.wohnzimmer-krems.at/fileadmin/user_upload/wohnzimmer/Wochenkarten_2026/Wochenkarte_Web_11.12.2026.pdf",
+      "mode": "weekly_selection",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Wochenangebot, nicht Tagesmenue"
     },
     {
       "name": "Brauhof",
@@ -248,10 +247,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild; PDF-Dateidatum ausserhalb des gueltigen Zeitfensters",
-      "diagnostic_sources": [
-        "https://www.hofbraeu-am-steinertor.at/sites/www.hofbraeu-am-steinertor.at/files/2026-12/Wochenkarte%20HB%2004.12.2026_Web.pdf"
-      ]
+      "note": "Datumsangaben nicht aktuell"
     },
     {
       "name": "Mensa Campus Krems",
@@ -264,8 +260,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Keine nachweisbare aktuelle Woche; Standort Krems nicht bestaetigt",
-      "diagnostic_sources": []
+      "note": "Keine nachweisbare aktuelle Woche"
     },
     {
       "name": "Haileys",
@@ -292,10 +287,7 @@
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
-      "diagnostic_sources": [
-        "https://www.haileys.at/wp-content/uploads/2026/12/achmet-d249b15c1631c05d30cd.pdf"
-      ]
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Wachaublick Mirador",
@@ -318,13 +310,7 @@
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
-      "diagnostic_sources": [
-        "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/Wochenkarte/061226_A4.pdf",
-        "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/mib_2026_wachaublick_Tageskarte_rz4_20-11-26.pdf",
-        "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/mib_2026_wachaublick_Kinderkarte_rz.pdf",
-        "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/Saisonkarte_Wild.pdf"
-      ]
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     }
   ]
 }

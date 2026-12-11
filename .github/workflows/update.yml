@@ -1,38 +1,33 @@
 name: Update menus
-
 on:
   schedule:
-    - cron: '30 8 * * 1-5'
+    # UTC: 08:15 in winter = 09:15 CET, 09:15 in summer = 11:15 CEST.
+    # Correct 10:15 Vienna: winter 09:15 UTC, summer 08:15 UTC.
+    - cron: '15 8,9 * * 1-5'
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   update:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
       - name: Install OCR
         run: |
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-deu
-
-      - name: Install Python dependencies
+      - name: Install dependencies
         run: pip install -r requirements.txt
-
       - name: Read restaurant menus
+        env:
+          SCHEDULED_RUN: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python update_menus.py
-
       - name: Save menus
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add menus.json
-          git diff --cached --quiet || (git commit -m "Update daily menus" && git push)
+          git diff --cached --quiet || (git commit -m 'Update daily menus' && git push)

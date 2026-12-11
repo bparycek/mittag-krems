@@ -115,7 +115,7 @@ def fetch_sources(url,hint):
 
 def filename_week(url):
     name=unquote(urlparse(url).path).rsplit('/',1)[-1]
-    m=re.search(r'(?i)\bkw[\s._-]?(\d{1,2})\b',name)
+    m=re.search(r'(?i)(?<![a-z0-9])kw[\s._-]?(\d{1,2})(?!\d)',name)
     return int(m[1]) if m else None
 
 def filename_dates(url):
@@ -142,7 +142,7 @@ def current_source(url,text):
     cw=TODAY.isocalendar().week
     wk=filename_week(url)
     if wk is not None and wk!=cw:return False,'Falsche Kalenderwoche im Dateinamen'
-    weeks=[int(x) for x in re.findall(r'\b(?:kw|kalenderwoche)\s*[.:_-]?\s*(\d{1,2})\b',norm(text))]
+    weeks=[int(x) for x in re.findall(r'(?<![a-z0-9])(?:kw|kalenderwoche)\s*[.:_-]?\s*(\d{1,2})(?!\d)',norm(text))]
     if weeks and cw not in weeks:return False,'Falsche Kalenderwoche im Dokument'
     dates=dated_text(text)
     if any(MONDAY<=d<=MONDAY+dt.timedelta(days=6) for d in dates):return True,'Datum im Dokument'

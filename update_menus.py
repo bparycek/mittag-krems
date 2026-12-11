@@ -6,9 +6,10 @@ import datetime as dt
 import io
 import json
 import logging
+import unicodedata
 import re
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, unquote
 from zoneinfo import ZoneInfo
 
 import fitz
@@ -228,36 +229,167 @@ def parse_days(text):
     return result
 
 
-def special_guard(name, source, found):
-    """Reject known false positives from first GitHub test."""
-    if name == '2Stein':
-        return {}  # 2023 image only says to call after 10:00, not a daily menu.
-    if name == 'Hoppala':
-        # A single OCR block starting with 'bis Samstag' swallowed other weekdays.
-        return {k:v for k,v in found.items() if not any('bis samstag' in x.lower() for x in v)}
-    return found
+# Per-restaurant extraction profiles. Each profile is deliberately conservative:
+# only a source with evidence for the CURRENT calendar week can be published.
+PROFILES = {
+ 'Ellinger': {'kind':'image','include':('mw','menue','menü'),'min_chars':8},
+ 'Genuss.Spiel Mariandl': {'kind':'pdf','include':('tagesteller','menue','menü','wochen')},
+ '2Stein': {'kind':'html','include':('mittag','menue','menü'),'disable':True},
+ 'Evi Naturkost': {'kind':'html','include':('evi','menü','mittag')},
+ 'Hoppala': {'kind':'image','include':('kw','menue','menü')},
+ 'Markt.Spiel': {'kind':'pdf','include':('quickmen','quickmenue')},
+ 'Poldi Fitzka': {'kind':'html','include':('wochenkarte','poldi')},
+ 'Salzstadl': {'kind':'pdf','include':('menuplan','wochen')},
+ 'Schmids': {'kind':'image','include':('wochen','mittag','menue','menü'),'exclude':('pastrami','burger','speisekarte')},
+ 'Schwarze Kuchl': {'kind':'pdf','include':('wochenmen','wochenkarte')},
+ 'Wellenspiel Donau': {'kind':'html','include':('tagesteller','mittag','wochen')},
+ 'Wohnzimmer': {'kind':'pdf','include':('wochenkarte','wochen')},
+ 'Brauhof': {'kind':'pdf','include':('wochenkarte','wochenmen','mittag'),'exclude':('2020-','2021-','gruener-salat','speisekarte.jpg')},
+ 'Mensa Campus Krems': {'kind':'html','include':('campus-krems','mensa'),'require_location':'krems'},
+ 'Haileys': {'kind':'pdf','include':('mittag','achmet','menue','menü')},
+ 'Wachaublick Mirador': {'kind':'pdf','include':('wochenkarte','restaurants')},
+}
+
+def norm(text):
+    return unicodedata.normalize('NFKC',text).lower().replace('–','-').replace('—','-')
+
+
+def file_week(url):
+    """Extract week evidence only from unambiguous file-name tokens.
+    A file upload folder date (e.g. /2026/10/) is NOT a validity date.
+    """
+    path=unquote(urlparse(url).path)
+    name=path.rsplit('/',1)[-1].lower()
+    m=re.search(r'(?<![a-z0-9])kw[ _.-]?(\d{1,2})(?!\d)',name)
+    if m:
+        week=int(m[1])
+        if 1<=week<=53:
+            return week
+    return None
+
+
+def document_dates(text):
+    """Find explicit full dates, ranges and week labels, never infer from image upload date."""
+    dates=[]
+    for m in DATE_PATTERN.finditer(text):
+        if not m[3]:
+            continue
+        y=int(m[3]);y=y+2000 if y<100 else y
+        try: dates.append(dt.date(y,int(m[2]),int(m[1])))
+        except ValueError: pass
+    weeks=[int(x) for x in re.findall(r'\b(?:kw|kalenderwoche)\s*[-.:]?\s*(\d{1,2})\b',norm(text)) if 1<=int(x)<=53]
+    return dates,weeks
+
+
+def freshness(url,text):
+    """Fail closed when document contradicts current week or has no week evidence.
+    Return (is_current, reason). Explicit dated daily sections win over old upload paths.
+    """
+    current_week=NOW.isocalendar().week
+    dates,weeks=document_dates(text)
+    week=file_week(url)
+    if week is not None and week!=current_week:
+        return False,'Dateiname KW%s statt KW%s'%(week,current_week)
+    if weeks and current_week not in weeks:
+        return False,'Dokument nennt andere Kalenderwoche'
+    # Require at least one actual full date in the current week, or explicit KW evidence.
+    current_dates=[d for d in dates if MONDAY<=d<=MONDAY+dt.timedelta(days=6)]
+    if dates and not current_dates and not (week==current_week or current_week in weeks):
+        return False,'Datumsangaben liegen nicht in dieser Woche'
+    if current_dates:
+        return True,'Datumsangabe der aktuellen Woche'
+    if week==current_week or current_week in weeks:
+        return True,'Kalenderwoche bestaetigt'
+    return False,'Keine nachweisbare aktuelle Woche'
+
+
+def valid_source(name,url):
+    profile=PROFILES.get(name,{})
+    path=unquote(urlparse(url).path).lower()
+    if any(bad in path for bad in profile.get('exclude',())):
+        return False
+    # Reject archival assets, even when OCR accidentally contains a current date.
+    if re.search(r'/(?:201[0-9]|202[0-5])(?:/|-)',path):
+        return False
+    kind=profile.get('kind')
+    if kind=='pdf' and not path.endswith('.pdf'):
+        return False
+    if kind=='image' and not path.endswith(('.jpg','.jpeg','.png','.webp')):
+        return False
+    # HTML profiles may use a PDF discovered from their page.
+    if kind in ('pdf','image') and not any(k in path for k in profile.get('include',())):
+        return False
+    return True
+
+
+def extract_specific(name,source,text):
+    """Restaurant-specific filtering of known false positives; never fabricate dishes."""
+    profile=PROFILES.get(name,{})
+    if profile.get('disable'):
+        return {},'2Stein nennt nur telefonische Tagesangebote'
+    if not valid_source(name,source):
+        return {},'Falscher Quellentyp oder irrelevantes Bild'
+    if profile.get('require_location') and profile['require_location'] not in norm(text):
+        return {},'Standort Krems nicht bestaetigt'
+    ok,reason=freshness(source,text)
+    if not ok:
+        return {},reason
+    found=parse_days(text)
+    if name=='Ellinger':
+        # A lone OCR tagessuppe or allergen key is not a menu.
+        found={day:[v for v in vals if not re.search(r'^tagessuppe\s*\(|[a-z]\s*=\s*(?:ei|soja|sellerie)',norm(v))]
+               for day,vals in found.items()}
+    elif name=='Evi Naturkost':
+        found={day:[v for v in vals if re.match(r'^\s*[12]\s*[-–.]\s*',v)] for day,vals in found.items()}
+    elif name=='Poldi Fitzka':
+        found={day:[v for v in vals if re.match(r'^\s*[12]\s*[.\-]\s*',v)] for day,vals in found.items()}
+    elif name=='Haileys':
+        found={day:[v for v in vals if not any(k in norm(v) for k in ('all you can eat','buffet','11:30','ruhetag'))]
+               for day,vals in found.items()}
+    elif name=='Schwarze Kuchl':
+        # OCR and multi-column PDF often put a wrong day next to prices.
+        # Keep only entries with an explicit current-week date in the source.
+        if not any(MONDAY<=d<=MONDAY+dt.timedelta(days=6) for d in document_dates(text)[0]):
+            return {},'PDF ohne eindeutig datierte Tagesabschnitte'
+    elif name=='Mensa Campus Krems':
+        if 'boku' in norm(text) and 'campus krems' not in norm(text):
+            return {},'Falscher Mensa-Standort'
+    elif name=='Schmids':
+        # Generic product photos are not menus; require multiple explicit days.
+        if len(found)<2:
+            return {},'Einzelbild nicht als Wochenkarte belegbar'
+    if name=='Hoppala' and file_week(source)!=NOW.isocalendar().week:
+        return {},'Hoppala: keine passende Kalenderwoche'
+    found={day:vals for day,vals in found.items() if vals and
+           (vals==['Geschlossen / Feiertag'] or any(len(v)>=12 for v in vals))}
+    return found,reason
 
 
 def main():
-    config = ROOT/'restaurants.json'
+    config=ROOT/'restaurants.json'
     if not config.exists():
         raise SystemExit('restaurants.json fehlt neben update_menus.py')
-    restaurants = json.loads(config.read_text(encoding='utf-8'))
+    restaurants=json.loads(config.read_text(encoding='utf-8'))
     for item in restaurants:
-        name = item['name']
-        best, best_url = {}, item['url']
+        name=item['name']
+        best,best_url={},item['url']
+        rejects=[]
         for source,text in fetch_sources(item['url'],item.get('hint','')):
-            parsed = special_guard(name,source,parse_days(text))
-            if sum(len(v) for v in parsed.values()) > sum(len(v) for v in best.values()):
-                best,best_url = parsed,source
-        item['menus'] = best
-        item['menu_source'] = best_url
-        item['status'] = 'extracted_unverified' if best else 'manual_check'
-        item['price'] = ''
-        LOG.info('%s: %s Tage (%s) %s',name,len(best),item['status'],best_url)
-    output = {'generated_at': NOW.strftime('%d.%m.%Y %H:%M Europe/Vienna'), 'restaurants':restaurants}
+            parsed,reason=extract_specific(name,source,text)
+            if parsed and sum(map(len,parsed.values()))>sum(map(len,best.values())):
+                best,best_url=parsed,source
+            elif not parsed:
+                rejects.append(reason)
+        item['menus']=best
+        item['menu_source']=best_url
+        item['status']='extracted_unverified' if best else 'manual_check'
+        item['price']=''
+        item['freshness']='current_week_evidence' if best else 'not_verified'
+        item['note']='; '.join(dict.fromkeys(rejects))[:280] if not best else 'Datums-/KW-Pruefung bestanden; Inhalt noch ungeprueft'
+        LOG.info('%s: %s Tage (%s) %s',name,len(best),item['status'],item['note'] if not best else best_url)
+    output={'generated_at':NOW.strftime('%d.%m.%Y %H:%M Europe/Vienna'),'restaurants':restaurants}
     (ROOT/'menus.json').write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding='utf-8')
-    LOG.info('Fertig: %s/16 Restaurants mit Kandidaten. Manuelle Pruefung erforderlich.',sum(bool(r['menus']) for r in restaurants))
+    LOG.info('Fertig: %s/%s Restaurants mit aktuellen Kandidaten; manuelle Qualitaetskontrolle erforderlich.',sum(bool(r['menus']) for r in restaurants),len(restaurants))
 
-if __name__ == '__main__':
+if __name__=='__main__':
     main()

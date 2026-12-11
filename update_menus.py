@@ -319,6 +319,56 @@ def short_day_dates(text):
     return dates
 
 
+def filename_full_dates(url):
+    """Full dates in filenames: DD.MM.YYYY, DD_MM_YYYY, DDMMYY, YYYY-MM-DD."""
+    filename=unquote(urlparse(url).path).rsplit('/',1)[-1]
+    result=[]
+    patterns=(
+      (r'(?<!\d)(\d{1,2})[._ -](\d{1,2})[._ -](20\d{2})(?!\d)', 'dmy'),
+      (r'(?<!\d)(20\d{2})[._ -](\d{1,2})[._ -](\d{1,2})(?!\d)', 'ymd'),
+      (r'(?<!\d)(\d{2})(\d{2})(20\d{2})(?!\d)', 'dmy'),
+    )
+    for pattern,kind in patterns:
+        for m in re.finditer(pattern,filename):
+            a,b,c=map(int,m.groups())
+            try:result.append(dt.date(c,b,a) if kind=='dmy' else dt.date(a,b,c))
+            except ValueError:pass
+    compact=dated_filename(url)
+    if compact:result.append(compact)
+    return list(dict.fromkeys(result))
+
+
+def pdf_week_evidence(url,text):
+    """Date evidence independent of OCR day splitting. Fail closed on stale cards."""
+    week_start=MONDAY
+    week_end=MONDAY+dt.timedelta(days=6)
+    filename_dates=filename_full_dates(url)
+    full_dates,_=document_dates(text)
+    # A dated weekly filename may be published on Sunday before the target week.
+    if filename_dates:
+        if any(week_start-dt.timedelta(days=1)<=d<=week_end for d in filename_dates):
+            return True,'Aktuelles PDF-Dateidatum'
+        return False,'PDF-Dateidatum ausserhalb des gueltigen Zeitfensters'
+    if any(week_start<=d<=week_end for d in full_dates):
+        return True,'Aktuelles Datum im PDF'
+    if full_dates:return False,'Nur alte Datumsangaben im PDF'
+    return freshness(url,text)
+
+
+def pdf_today_by_dates(text):
+    """Strict day section extraction using full dates or weekdays.
+    Avoid guessing from the document title or OCR-only price tables.
+    """
+    found=parse_days(text)
+    today=NOW.date().isoformat()
+    if today not in found:return {}
+    lines=found[today]
+    # Reject pure price/allergen snippets.
+    lines=[x for x in lines if not re.fullmatch(r'[\d\s€.,/|()-]+',x)]
+    if not lines:return {}
+    return {today:lines}
+
+
 def freshness(url,text):
     """Check source week independently of daily menu parsing.
     Explicit filename KW, full dates, compact date in filename, or multiple
@@ -378,10 +428,10 @@ def extract_specific(name,source,text):
         return {},'Falscher Quellentyp oder irrelevantes Bild'
     if profile.get('require_location') and profile['require_location'] not in norm(text):
         return {},'Standort Krems nicht bestaetigt'
-    ok,reason=freshness(source,text)
+    ok,reason=(pdf_week_evidence(source,text) if name in ('Wohnzimmer','Brauhof','Schwarze Kuchl') and urlparse(source).path.lower().endswith('.pdf') else freshness(source,text))
     if not ok:
         return {},reason
-    found=parse_days(text)
+    found=(pdf_today_by_dates(text) if name in ('Wohnzimmer','Brauhof','Schwarze Kuchl') else parse_days(text))
     if name=='Ellinger':
         # A lone OCR tagessuppe or allergen key is not a menu.
         found={day:[v for v in vals if not re.search(r'^tagessuppe\s*\(|[a-z]\s*=\s*(?:ei|soja|sellerie)',norm(v))]
@@ -399,8 +449,8 @@ def extract_specific(name,source,text):
     elif name=='Schwarze Kuchl':
         # OCR and multi-column PDF often put a wrong day next to prices.
         # Keep only entries with an explicit current-week date in the source.
-        if not any(MONDAY<=d<=MONDAY+dt.timedelta(days=6) for d in document_dates(text)[0]):
-            return {},'PDF ohne eindeutig datierte Tagesabschnitte'
+        if not any(MONDAY<=d<=MONDAY+dt.timedelta(days=6) for d in document_dates(text)[0]) and not any(re.search(r'\b'+d+r'\b',norm(text)) for d in DAYS):
+            return {},'PDF ohne eindeutig erkennbare Tagesabschnitte'
     elif name=='Mensa Campus Krems':
         if 'boku' in norm(text) and 'campus krems' not in norm(text):
             return {},'Falscher Mensa-Standort'

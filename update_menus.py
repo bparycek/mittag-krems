@@ -6,6 +6,7 @@ import datetime as dt
 import io
 import json
 import logging
+import os
 import unicodedata
 import re
 from pathlib import Path
@@ -397,31 +398,77 @@ def extract_specific(name,source,text):
     return found,reason
 
 
+def clean_today(lines):
+    """Remove obvious navigation, prices-only, allergens-only and OCR garbage."""
+    out=[]
+    for line in lines:
+        low=norm(line)
+        if any(k in low for k in NEGATIVE):continue
+        if re.fullmatch(r'(?:[a-z]\s*[,=]\s*){2,}',low):continue
+        if len(re.findall(r'[a-zäöüß]',low)) < max(5,len(low)//4):continue
+        if re.search(r'\b(?:mo|di|mi|do|fr|sa|so)\s*[:.-]\s*',low) and len(low)<20:continue
+        out.append(line)
+    return out[:7]
+
+
+def select_today(name, sources, today):
+    """Daily-first: explicit current-date entries win. Weekly fallback otherwise.
+    Daily evidence is a named weekday/date, not just a random page heading.
+    """
+    day=today.isoformat()
+    candidates=[];reasons=[]
+    for source,text in sources:
+        parsed,reason=extract_specific(name,source,text)
+        if day not in parsed:
+            reasons.append(reason)
+            continue
+        dishes=clean_today(parsed[day])
+        if not dishes:
+            reasons.append('Keine plausiblen Tagesgerichte')
+            continue
+        if dishes==['Geschlossen / Feiertag']:
+            # Valid closure is an explicit day outcome.
+            candidates.append((10,source,dishes,'closed'))
+            continue
+        if name in ('Ellinger','Schwarze Kuchl') and len(dishes)<2:
+            reasons.append('OCR: zu wenig verwertbare Gerichte')
+            continue
+        # Prefer explicit day and direct menu page over a generic weekly list.
+        is_weekly=bool(re.search(r'wochen|kw\d|menuplan|menueplan|quickmen',norm(source)))
+        score=20 if not is_weekly else 12
+        score+=min(len(dishes),5)
+        candidates.append((score,source,dishes,'daily' if not is_weekly else 'weekly_fallback'))
+    if not candidates:
+        return None,None,None,'; '.join(dict.fromkeys(reasons))[:250]
+    _,source,dishes,mode=max(candidates,key=lambda x:x[0])
+    return dishes,source,mode,''
+
+
 def main():
+    # GitHub Actions has UTC cron only; run at 10:15 in Vienna all year.
+    # Manual workflow_dispatch does not set SCHEDULED_RUN and always executes.
+    if os.getenv('SCHEDULED_RUN')=='1' and NOW.hour!=10:
+        LOG.info('Zeitfenster uebersprungen: %s Europe/Vienna',NOW.strftime('%H:%M'))
+        return
     config=ROOT/'restaurants.json'
-    if not config.exists():
-        raise SystemExit('restaurants.json fehlt neben update_menus.py')
+    if not config.exists():raise SystemExit('restaurants.json fehlt neben update_menus.py')
     restaurants=json.loads(config.read_text(encoding='utf-8'))
+    today=NOW.date()
     for item in restaurants:
         name=item['name']
-        best,best_url={},item['url']
-        rejects=[]
-        for source,text in fetch_sources(item['url'],item.get('hint','')):
-            parsed,reason=extract_specific(name,source,text)
-            if parsed and sum(map(len,parsed.values()))>sum(map(len,best.values())):
-                best,best_url=parsed,source
-            elif not parsed:
-                rejects.append(reason)
-        item['menus']=best
-        item['menu_source']=best_url
-        item['status']='extracted_unverified' if best else 'manual_check'
+        sources=fetch_sources(item['url'],item.get('hint',''))
+        dishes,source,mode,reason=select_today(name,sources,today)
+        item['menus']={today.isoformat():dishes} if dishes else {}
+        item['today_menu']=dishes or []
+        item['menu_source']=source or item['url']
+        item['mode']=mode or 'not_available'
+        item['status']='extracted_unverified' if dishes else 'manual_check'
+        item['freshness']='current_week_evidence' if dishes else 'not_verified'
+        item['note']=('Tagesmenue-Kandidat; manuelle Pruefung empfohlen' if dishes else reason or 'Kein Tagesmenue erkannt')
         item['price']=''
-        item['freshness']='current_week_evidence' if best else 'not_verified'
-        item['note']='; '.join(dict.fromkeys(rejects))[:280] if not best else 'Datums-/KW-Pruefung bestanden; Inhalt noch ungeprueft'
-        LOG.info('%s: %s Tage (%s) %s',name,len(best),item['status'],item['note'] if not best else best_url)
-    output={'generated_at':NOW.strftime('%d.%m.%Y %H:%M Europe/Vienna'),'restaurants':restaurants}
+        LOG.info('%s: %s (%s) %s',name,'heute erkannt' if dishes else 'kein Tagesmenue',item['mode'],item['note'] if not dishes else item['menu_source'])
+    output={'generated_at':NOW.strftime('%d.%m.%Y %H:%M Europe/Vienna'),'date':today.isoformat(),'restaurants':restaurants}
     (ROOT/'menus.json').write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding='utf-8')
-    LOG.info('Fertig: %s/%s Restaurants mit aktuellen Kandidaten; manuelle Qualitaetskontrolle erforderlich.',sum(bool(r['menus']) for r in restaurants),len(restaurants))
+    LOG.info('Fertig: %s/%s Restaurants mit heutigen Menuekandidaten',sum(bool(r['today_menu']) for r in restaurants),len(restaurants))
 
-if __name__=='__main__':
-    main()
+if __name__=='__main__':main()

@@ -1,5 +1,5 @@
 {
-  "generated_at": "11.12.2026 13:59 Europe/Vienna",
+  "generated_at": "11.12.2026 14:19 Europe/Vienna",
   "date": "2026-12-11",
   "restaurants": [
     {
@@ -34,7 +34,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein Tagesmenue erkannt"
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "2Stein",
@@ -175,7 +175,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Keine nachweisbare aktuelle Woche"
+      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
     },
     {
       "name": "Schwarze Kuchl",
@@ -211,7 +211,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein Tagesmenue erkannt"
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Wohnzimmer",
@@ -244,20 +244,36 @@
       "mode": "weekly_selection",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Wochenangebot, nicht Tagesmenue"
+      "note": "Wochenangebot, kein exklusives Tagesmenue"
     },
     {
       "name": "Brauhof",
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
-      "menus": {},
+      "menus": {
+        "2026-12-11": [
+          "Graved Lachs",
+          "Geschmorte Hokkaidocremesuppe",
+          "Gebackener Weihnachtskarpfen",
+          "Alt Wiener Krautfleckerl",
+          "Geschmorte Hirschkeule",
+          "Nougatknödel"
+        ]
+      },
       "price": "",
-      "today_menu": [],
-      "menu_source": "https://www.hofbraeu-am-steinertor.at/speisekarte",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Brauhof: keine aktuelle Gueltigkeit im PDF belegt"
+      "today_menu": [
+        "Graved Lachs",
+        "Geschmorte Hokkaidocremesuppe",
+        "Gebackener Weihnachtskarpfen",
+        "Alt Wiener Krautfleckerl",
+        "Geschmorte Hirschkeule",
+        "Nougatknödel"
+      ],
+      "menu_source": "https://www.hofbraeu-am-steinertor.at/sites/www.hofbraeu-am-steinertor.at/files/2026-12/Wochenkarte%20HB%2004.12.2026_Web.pdf",
+      "mode": "weekly_selection",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Wochenangebot, kein exklusives Tagesmenue"
     },
     {
       "name": "Mensa Campus Krems",
@@ -270,7 +286,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Keine nachweisbare aktuelle Woche; Mensa: Campus Krems nicht eindeutig bestaetigt"
+      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
     },
     {
       "name": "Haileys",

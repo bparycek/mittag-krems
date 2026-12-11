@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Ellinger",
+    "url": "https://www.fleischer-ellinger.at/menue/",
+    "hint": "Bild / Wochenmenü",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Genuss.Spiel Mariandl",
+    "url": "https://genussspiel.at/",
+    "hint": "PDF, wechselnde Adresse",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "2Stein",
+    "url": "https://harrytogo.at/2stein/mittagsmenue/",
+    "hint": "HTML",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Evi Naturkost",
+    "url": "https://www.evinaturkost.eu/",
+    "hint": "HTML",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Hoppala",
+    "url": "https://www.hoppala.co.at/menueplan/",
+    "hint": "Menüplan",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Markt.Spiel",
+    "url": "https://www.markt-spiel.at/",
+    "hint": "Quick-Menü",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Poldi Fitzka",
+    "url": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
+    "hint": "Wochenkarte",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Salzstadl",
+    "url": "https://salzstadl.at/speisen/",
+    "hint": "Zum Wochenmenü",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Schmids",
+    "url": "https://truckfouryou.at/schmids-speisen-getraenke/",
+    "hint": "Pop-up",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Schwarze Kuchl",
+    "url": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
+    "hint": "PDF",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Wellenspiel Donau",
+    "url": "https://www.wellenspiel.at/",
+    "hint": "Tagesteller",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Wohnzimmer",
+    "url": "https://www.wohnzimmer-krems.at/speisekarte",
+    "hint": "Zur Wochenkarte",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Brauhof",
+    "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
+    "hint": "Wochenkarte",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Mensa Campus Krems",
+    "url": "https://www.mensen.at/standort/mensa-campus-krems/",
+    "hint": "Standort prüfen",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Haileys",
+    "url": "https://www.haileys.at/mittagsmenu/",
+    "hint": "PDF",
+    "menus": {},
+    "price": ""
+  },
+  {
+    "name": "Wachaublick Mirador",
+    "url": "https://www.mirador-krems.at/restaurants/",
+    "hint": "Zur Wochenkarte",
+    "menus": {},
+    "price": ""
+  }
+]

@@ -1,117 +1,332 @@
 {
-  "generated_at": "Noch nicht ausgeführt",
+  "generated_at": "11.12.2026 11:33 Europe/Vienna",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
-      "menus": {},
-      "price": ""
+      "menus": {
+        "2026-12-07": [
+          ", 5 Tageuppel) u “1 Bum",
+          "07. 12. 2026 Hascheehörnchen mit Salat (A,C,G) | 10,90"
+        ],
+        "2026-12-08": [
+          "| Euro",
+          "08.12.2026 | Maria Empfängnis"
+        ],
+        "2026-12-09": [
+          "| Tacsspge) - u Euro",
+          "09.12.2026 Hilhnerfilet Marchfelder Art mit Kroketten (A.C) | 1120",
+          "10. 12. 206 Aleischknödel mit Sauerkraut (A,C) \\ 1120",
+          "Mag | Teespeal) 2001 Euro",
+          "11.72. 2026 Fischstäbchen mit Erdäpfelsalat (A.CD,O) oder 1150",
+          "| Reisauflauf mit Kompott ACH"
+        ],
+        "2026-12-12": [
+          "| Tagesuppe (L) | Euro",
+          "1. 12.2026 | Wiener Schnitzel vom Schwein mit Erdäpfelsalat. 150",
+          "| (Ac)",
+          "Auf Ihr Kommen freuen sich Familie Ellinger und ihr Team.",
+          "Alle Speisen sind hausgemacht und frisch zubereitet."
+        ]
+      },
+      "price": "",
+      "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW50-1-724x1024.jpg",
+      "status": "extracted"
     },
     {
       "name": "Genuss.Spiel Mariandl",
       "url": "https://genussspiel.at/",
       "hint": "PDF, wechselnde Adresse",
       "menus": {},
-      "price": ""
+      "price": "",
+      "menu_source": "https://genussspiel.at/",
+      "status": "manual_check"
     },
     {
       "name": "2Stein",
       "url": "https://harrytogo.at/2stein/mittagsmenue/",
       "hint": "HTML",
-      "menus": {},
-      "price": ""
+      "menus": {
+        "2026-12-07": [
+          "BIS FREITAG",
+          "Unsere Tagesangebote erfahren Sie",
+          "täglich ab 10.00 Uhr",
+          "telefonisch unter 02732 / 71615",
+          "Vorbestellungen unter",
+          "www.harrytogo.at oder telefonisch"
+        ]
+      },
+      "price": "",
+      "menu_source": "https://harrytogo.at/2stein/wp-content/uploads/sites/4/2023/01/Menue-Facebook_2STEIN-scaled.jpg",
+      "status": "extracted"
     },
     {
       "name": "Evi Naturkost",
       "url": "https://www.evinaturkost.eu/",
       "hint": "HTML",
-      "menus": {},
-      "price": ""
+      "menus": {
+        "2026-12-07": [
+          "1 – Nudelauflauf mit Käsekruste und Kräutersauce",
+          "2 – Hirseschnitte mit Orangen-Fenchel Gemüse VN/GF"
+        ],
+        "2026-12-08": [
+          "GESCHLOSSEN",
+          "Wir wünschen einen schönen Feiertag"
+        ],
+        "2026-12-09": [
+          "1 – Reisvleisch mit Gurkensalat VN/GF",
+          "2 – Apfel-Scheiterhaufen mit Vanillesauce"
+        ],
+        "2026-12-10": [
+          "1 – Jägerragout mit Hörnchen/ Erdäpfeln mit Preiselbeeren (VN)/GF"
+        ],
+        "2026-12-11": [
+          "1 – Kaspressknödel auf Senfkraut",
+          "2 – Rote-Linsen Dal mit Gemüse und Reis VN/GF",
+          "PDF Download",
+          "Bio-zertifiziert nach AT-BIO-401",
+          "mehr erfahren",
+          "Jubiläum"
+        ]
+      },
+      "price": "",
+      "menu_source": "https://www.evinaturkost.eu/",
+      "status": "extracted"
     },
     {
       "name": "Hoppala",
       "url": "https://www.hoppala.co.at/menueplan/",
       "hint": "Menüplan",
-      "menus": {},
-      "price": ""
+      "menus": {
+        "2026-12-07": [
+          "bis Samstag € 10,60 | Sonntag € 11,60",
+          "MO: Original thailändisches Hühnercurry",
+          "serviert mit Basmatireis und grünem Salat",
+          "MARIA EMPFÄNGNIS",
+          "Wir kochen a la Carte!",
+          "Zarte Seelachsstücke in Bierteig gebacken"
+        ]
+      },
+      "price": "",
+      "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw50-819x1024.jpg",
+      "status": "extracted"
     },
     {
       "name": "Markt.Spiel",
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
-      "menus": {},
-      "price": ""
+      "menus": {
+        "2026-12-07": [
+          "Rindssuppe mit Frittaten",
+          "A,C,G,L",
+          "Reisfleisch",
+          "mit Blattsalat",
+          "oder"
+        ],
+        "2026-12-08": [
+          "A,C,G",
+          "Erdäpfel Cremesuppe",
+          "Surschnitzel",
+          "mit Petersilienerdäpfel",
+          "A,C,M"
+        ],
+        "2026-12-10": [
+          "A,C,G",
+          "Karfiol Cremesuppe",
+          "Grammelknödel",
+          "mit Sauerkraut",
+          "A,C,M"
+        ]
+      },
+      "price": "",
+      "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW50_2.pdf",
+      "status": "extracted"
     },
     {
       "name": "Poldi Fitzka",
       "url": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
       "hint": "Wochenkarte",
-      "menus": {},
-      "price": ""
+      "menus": {
+        "2026-12-10": [
+          ", 10.12.2026",
+          "H 1. Tiroler Gröst´l, Spiegelei, Krautsalat",
+          "2. Topfenknödel, Butter-Nuss-Brösel, Apfelragout"
+        ],
+        "2026-12-11": [
+          ", 11.12.2026O",
+          "1. Rostbraten vom Zanderfilet, Schnittlaucherdäpfel",
+          "2. Gnocchi, Kürbissauce, Parmesan, grüner SalatW",
+          "vegetarisch vegan"
+        ]
+      },
+      "price": "",
+      "menu_source": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
+      "status": "extracted"
     },
     {
       "name": "Salzstadl",
       "url": "https://salzstadl.at/speisen/",
       "hint": "Zum Wochenmenü",
-      "menus": {},
-      "price": ""
+      "menus": {
+        "2026-12-07": [
+          ", 7. Dezember 2026:",
+          "Geflügeleinmachsuppe",
+          "Leberkäs´gebraten auf Erdäpfel-Rahm-Fisolen oder",
+          "Kürbis-Puffer mit Knoblauch-Dip und Salatgarnitur"
+        ],
+        "2026-12-08": [
+          ", 8. Dezember 2026:",
+          "Feiertag - ganztags geschlossen!"
+        ],
+        "2026-12-10": [
+          ", 10. Dezember 2026:",
+          "Fleischstrudelsuppe",
+          "Blunz´n gebacken auf Erdäpfel-Kraut-Salat mit Kernöl und Kren",
+          "oder",
+          "Spinat-Schafkäse-Sackerl auf Lauchsauce"
+        ],
+        "2026-12-11": [
+          ", 11. Dezember 2026:",
+          "Chili con carne mit Schwarzbrot",
+          "Nougatknödel auf Fruchtsauce",
+          "Änderungen vorbehalten!"
+        ]
+      },
+      "price": "",
+      "menu_source": "https://salzstadl.at/wp-content/uploads/menuplan_kw50.pdf",
+      "status": "extracted"
     },
     {
       "name": "Schmids",
       "url": "https://truckfouryou.at/schmids-speisen-getraenke/",
       "hint": "Pop-up",
       "menus": {},
-      "price": ""
+      "price": "",
+      "menu_source": "https://truckfouryou.at/schmids-speisen-getraenke/",
+      "status": "manual_check"
     },
     {
       "name": "Schwarze Kuchl",
       "url": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
       "hint": "PDF",
       "menus": {},
-      "price": ""
+      "price": "",
+      "menu_source": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
+      "status": "manual_check"
     },
     {
       "name": "Wellenspiel Donau",
       "url": "https://www.wellenspiel.at/",
       "hint": "Tagesteller",
       "menus": {},
-      "price": ""
+      "price": "",
+      "menu_source": "https://www.wellenspiel.at/",
+      "status": "manual_check"
     },
     {
       "name": "Wohnzimmer",
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
       "menus": {},
-      "price": ""
+      "price": "",
+      "menu_source": "https://www.wohnzimmer-krems.at/speisekarte",
+      "status": "manual_check"
     },
     {
       "name": "Brauhof",
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
       "menus": {},
-      "price": ""
+      "price": "",
+      "menu_source": "https://www.hofbraeu-am-steinertor.at/speisekarte",
+      "status": "manual_check"
     },
     {
       "name": "Mensa Campus Krems",
       "url": "https://www.mensen.at/standort/mensa-campus-krems/",
       "hint": "Standort prüfen",
       "menus": {},
-      "price": ""
+      "price": "",
+      "menu_source": "https://www.mensen.at/standort/mensa-campus-krems/",
+      "status": "manual_check"
     },
     {
       "name": "Haileys",
       "url": "https://www.haileys.at/mittagsmenu/",
       "hint": "PDF",
-      "menus": {},
-      "price": ""
+      "menus": {
+        "2026-12-08": [
+          ", 08.12.",
+          "Wir wünschen Ihnen einen schönen Feiertag!",
+          "Wir haben für Sie von 11:00 Uhr bis 22:00 Uhr geöffnet.",
+          "Genießen Sie unsere à la carte Speisen."
+        ],
+        "2026-12-09": [
+          ", 09.12.",
+          "Cremige Champignonsuppe",
+          "Zarte Rinderfiletspitzen in Paprikarahmsauce",
+          "mit Spätzle",
+          "Goldbraun überbackener Gemüseauflauf"
+        ],
+        "2026-12-10": [
+          ", 10.12.",
+          "Klare Rindsuppe mit Leberknödel",
+          "Schnitzelvariation nach Wiener und Pariser Art",
+          "mit Röstkartoffeln & Reis",
+          "Saftiger Mohnkuchen",
+          "mit fruchtigem Beerentopping"
+        ],
+        "2026-12-11": [
+          ", 11.12.",
+          "Feine Fisolencremesuppe",
+          "Knusprig gebackenes Alaska-Seelachsfilet",
+          "mit Petersilienkartoffeln",
+          "Würziges Chili con Carne",
+          "mit frischem Gebäck"
+        ]
+      },
+      "price": "",
+      "menu_source": "https://www.haileys.at/wp-content/uploads/2026/12/achmet-d249b15c1631c05d30cd.pdf",
+      "status": "extracted"
     },
     {
       "name": "Wachaublick Mirador",
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
-      "menus": {},
-      "price": ""
+      "menus": {
+        "2026-12-07": [
+          "Petersilschaumsuppe",
+          "Spaghetti Bolognese",
+          "oder",
+          "Gebackene Champignons mit Sauce Tartar"
+        ],
+        "2026-12-08": [
+          "Das Wachaublick-Team wünscht",
+          "einen schönen Feiertag!"
+        ],
+        "2026-12-09": [
+          "Leberknödelsuppe",
+          "Schinkenfleckerl mit Salat",
+          "oder",
+          "Spinatknödel mit brauner Butter und Parmesan"
+        ],
+        "2026-12-10": [
+          "Französische Zwiebelsuppe mit Käsecroûton",
+          "Gegrillte Hühnerbrust mit Pommes und Kräuterbutter",
+          "oder",
+          "Linsencurry mit Duftreis"
+        ],
+        "2026-12-11": [
+          "Frittatensuppe",
+          "Gebackenes Fischfilet mit Erdäpfelsalat",
+          "oder",
+          "Rahmfisolen mit Erdäpfelschmarr´n"
+        ]
+      },
+      "price": "",
+      "menu_source": "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/Wochenkarte/061226_A4.pdf",
+      "status": "extracted"
     }
   ]
 }

@@ -281,9 +281,30 @@ def document_dates(text):
     return dates,weeks
 
 
+def dated_filename(url):
+    """Recognize DDMMYY or DDMMYYYY at start of a menu filename."""
+    name=unquote(urlparse(url).path).rsplit('/',1)[-1]
+    m=re.match(r'^(\d{2})(\d{2})(\d{2}|\d{4})(?:_|-|\.)',name)
+    if not m:return None
+    year=int(m[3]);year=year+2000 if year<100 else year
+    try:return dt.date(year,int(m[2]),int(m[1]))
+    except ValueError:return None
+
+
+def short_day_dates(text):
+    """Collect day/month pairs from a weekly PDF, without assigning an invented year."""
+    dates=set()
+    for m in DATE_PATTERN.finditer(text):
+        if m[3]:continue
+        try:dates.add((int(m[1]),int(m[2])))
+        except ValueError:pass
+    return dates
+
+
 def freshness(url,text):
-    """Fail closed when document contradicts current week or has no week evidence.
-    Return (is_current, reason). Explicit dated daily sections win over old upload paths.
+    """Check source week independently of daily menu parsing.
+    Explicit filename KW, full dates, compact date in filename, or multiple
+    current-week DD.MM labels in the PDF can prove validity. Reject conflicts.
     """
     current_week=NOW.isocalendar().week
     dates,weeks=document_dates(text)
@@ -292,14 +313,21 @@ def freshness(url,text):
         return False,'Dateiname KW%s statt KW%s'%(week,current_week)
     if weeks and current_week not in weeks:
         return False,'Dokument nennt andere Kalenderwoche'
-    # Require at least one actual full date in the current week, or explicit KW evidence.
+    compact=dated_filename(url)
+    if compact and not MONDAY-dt.timedelta(days=1)<=compact<=MONDAY+dt.timedelta(days=6):
+        return False,'Datierter PDF-Dateiname liegt ausserhalb der aktuellen Woche'
     current_dates=[d for d in dates if MONDAY<=d<=MONDAY+dt.timedelta(days=6)]
     if dates and not current_dates and not (week==current_week or current_week in weeks):
-        return False,'Datumsangaben liegen nicht in dieser Woche'
-    if current_dates:
-        return True,'Datumsangabe der aktuellen Woche'
-    if week==current_week or current_week in weeks:
-        return True,'Kalenderwoche bestaetigt'
+        return False,'Explizite Dokumentdaten liegen nicht in dieser Woche'
+    if current_dates:return True,'Volles Datum in aktueller Woche'
+    if week==current_week or current_week in weeks:return True,'Kalenderwoche bestaetigt'
+    if compact:return True,'Datierter PDF-Dateiname bestaetigt'
+    # Several day/month labels in a current-month PDF are credible evidence.
+    # A single day/month label is not enough (might be a historical notice).
+    pairs=short_day_dates(text)
+    hits=sum((d.day,d.month) in pairs for d in (MONDAY+dt.timedelta(days=i) for i in range(7)))
+    if hits>=2 and re.search(r'/%s/%02d/'%(NOW.year,NOW.month),unquote(urlparse(url).path)):
+        return True,'Mehrere aktuelle Tagesdaten in PDF des laufenden Monats'
     return False,'Keine nachweisbare aktuelle Woche'
 
 
@@ -318,7 +346,8 @@ def valid_source(name,url):
         return False
     # HTML profiles may use a PDF discovered from their page.
     if kind in ('pdf','image') and not any(k in path for k in profile.get('include',())):
-        return False
+        if not (kind=='pdf' and dated_filename(url)):
+            return False
     return True
 
 
@@ -344,8 +373,11 @@ def extract_specific(name,source,text):
     elif name=='Poldi Fitzka':
         found={day:[v for v in vals if re.match(r'^\s*[12]\s*[.\-]\s*',v)] for day,vals in found.items()}
     elif name=='Haileys':
-        found={day:[v for v in vals if not any(k in norm(v) for k in ('all you can eat','buffet','11:30','ruhetag'))]
+        found={day:[v for v in vals if not any(k in norm(v) for k in ('all you can eat','buffet','11:30','ruhetag','suppe, hauptspeisen'))]
                for day,vals in found.items()}
+    elif name=='Wohnzimmer':
+        # A restaurant weekly PDF can be found via the parent menu page.
+        found={k:v for k,v in found.items() if len(v)>=2}
     elif name=='Schwarze Kuchl':
         # OCR and multi-column PDF often put a wrong day next to prices.
         # Keep only entries with an explicit current-week date in the source.

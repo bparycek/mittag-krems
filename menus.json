@@ -1,5 +1,5 @@
 {
-  "generated_at": "11.12.2026 13:11 Europe/Vienna",
+  "generated_at": "11.12.2026 13:43 Europe/Vienna",
   "date": "2026-12-11",
   "restaurants": [
     {
@@ -145,14 +145,24 @@
       "name": "Salzstadl",
       "url": "https://salzstadl.at/speisen/",
       "hint": "Zum Wochenmenü",
-      "menus": {},
+      "menus": {
+        "2026-12-11": [
+          "11. Dezember 2026",
+          "Chili con carne mit Schwarzbrot",
+          "Nougatknödel auf Fruchtsauce"
+        ]
+      },
       "price": "",
-      "today_menu": [],
-      "menu_source": "https://salzstadl.at/speisen/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Keine nachweisbare aktuelle Woche"
+      "today_menu": [
+        "11. Dezember 2026",
+        "Chili con carne mit Schwarzbrot",
+        "Nougatknödel auf Fruchtsauce"
+      ],
+      "menu_source": "https://salzstadl.at/wp-content/uploads/menuplan_kw50.pdf",
+      "mode": "weekly_fallback",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Schmids",

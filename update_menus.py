@@ -91,7 +91,20 @@ def links(soup,base,hint):
             if len(word)>4 and word in label:score+=2
         if any(k in label for k in ('datenschutz','impressum','2020-','2021-','speisekarte.jpg','pastrami')):score-=12
         if score>=4 and url!=base:found[url]=max(found.get(url,0),score)
-    return [url for url,_ in sorted(found.items(),key=lambda x:x[1],reverse=True)[:12]]
+    # Some WordPress popups store a current menu image in data attributes,
+    # inline background-image CSS, or lightbox URLs rather than a normal link.
+    for el in soup.select('[style],[data-src],[data-lazy-src],[data-elementor-lightbox],[onclick]'):
+        values=[el.get(k,'') for k in ('data-src','data-lazy-src','data-elementor-lightbox','onclick','style')]
+        for value in values:
+            for raw in re.findall(r'''(?:https?://|/)[^\s\"'()<>]+\.(?:pdf|png|jpe?g|webp)(?:\?[^\s\"'()<>]*)?''',value,re.I):
+                url=urljoin(base,raw)
+                path=unquote(urlparse(url).path).lower()
+                if urlparse(url).scheme not in ('http','https'):continue
+                if any(x in path for x in ('pastrami','logo','icon','burger','2020-','2021-')):continue
+                context=norm(el.get_text(' ',strip=True)+' '+str(el.get('class',''))+' '+value)
+                score=12 if any(k in context for k in ('wochen','mittag','menü','menue','tages','popup')) else 5
+                found[url]=max(found.get(url,0),score)
+    return [url for url,_ in sorted(found.items(),key=lambda x:x[1],reverse=True)[:16]]
 
 def fetch_sources(url,hint):
     todo=[(url,0)];seen=set();result=[]
@@ -250,6 +263,24 @@ def specialized(name,url,today):
     if name=='Wohnzimmer':return parse_wohnzimmer(response[2],today)
     return parse_schwarze_kuchl(response[2],today)
 
+def brauhof_weekly_range(text,today):
+    """Read an explicit printed validity range, never treat the upload date as validity."""
+    candidates=[]
+    for m in re.finditer(r'(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\s*[./-]\s*(20\d{2}))?\s*(?:bis|[-–])\s*(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\s*[./-]\s*(20\d{2}))?',text,re.I):
+        year=int(m[3] or m[6] or today.year)
+        try:
+            begin=dt.date(year,int(m[2]),int(m[1]));end=dt.date(int(m[6] or year),int(m[5]),int(m[4]))
+        except ValueError:continue
+        if begin<=today<=end:candidates.append((begin,end))
+    return bool(candidates)
+
+
+def mensa_location_verified(url,text):
+    """Reject content accidentally served for a different mensa location."""
+    normalized=norm(text)
+    return ('campus krems' in normalized or 'mensa krems' in normalized) and not ('mensa boku' in normalized and 'mensa krems' not in normalized)
+
+
 def choose(name,sources):
     # Specialized PDF parsers take precedence, preserving other restaurants' rules.
     if name in ('Wohnzimmer','Schwarze Kuchl'):
@@ -261,14 +292,28 @@ def choose(name,sources):
     for url,text in sources:
         path=unquote(urlparse(url).path).lower()
         if name=='Schmids' and ('pastrami' in path or not path.endswith(('.pdf','.jpg','.png','.jpeg'))):continue
-        if name=='Brauhof' and not path.endswith('.pdf'):continue
+        if name=='Brauhof':
+            if not path.endswith('.pdf'):continue
+            # Only a printed, current validity range can override an old filename.
+            if not brauhof_weekly_range(text,TODAY):
+                reasons.append('Brauhof: keine aktuelle Gueltigkeit im PDF belegt')
+                continue
         if name=='Wohnzimmer' or name=='Schwarze Kuchl':continue
-        if name=='Mensa Campus Krems' and ('krems' not in norm(text) or 'boku' in norm(text)):continue
+        if name=='Mensa Campus Krems' and not mensa_location_verified(url,text):
+            reasons.append('Mensa: Campus Krems nicht eindeutig bestaetigt')
+            continue
         ok,reason=current_source(url,text)
+        if name=='Brauhof' and brauhof_weekly_range(text,TODAY):
+            ok,reason=True,'Gedruckter Gueltigkeitszeitraum bestaetigt'
         if not ok:reasons.append(reason);continue
         today=parse_days(text).get(TODAY.isoformat(),[])
         dishes=clean_dishes(name,today)
-        if name=='Schmids' and len(dishes)<2:continue
+        if name=='Schmids':
+            # Require an actual daily date in OCR and at least two substantial
+            # dish lines; product images must not become menu cards.
+            if len(dishes)<2 or not any(d==TODAY for d in dated_text(text)):
+                reasons.append('Schmids: kein datiertes Tagesmenue im Popup-Bild')
+                continue
         if name=='Ellinger' and len(dishes)<2:continue
         if not dishes:continue
         weekly=bool(re.search(r'wochen|kw\d|menuplan|quickmen',norm(url)))

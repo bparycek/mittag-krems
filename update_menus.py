@@ -7,6 +7,7 @@ import io
 import json
 import logging
 import os
+import html as html_lib
 import unicodedata
 import re
 from pathlib import Path
@@ -81,7 +82,11 @@ def pdf_text(data):
         parts = []
         for i in range(min(MAX_PAGES, len(doc))):
             p = doc[i]
-            text = p.get_text('text', sort=True)
+            # Text blocks avoid mixing unrelated PDF columns into one menu.
+            blocks = p.get_text('blocks')
+            blocks = [b for b in blocks if len(b)>4 and isinstance(b[4],str)]
+            blocks.sort(key=lambda b:(round(b[1]/18),b[0]))
+            text = '\n'.join(b[4] for b in blocks)
             if len(text.strip()) < 90:
                 pix = p.get_pixmap(matrix=fitz.Matrix(2,2), alpha=False)
                 text = ocr_image(pix.tobytes('png'))
@@ -102,7 +107,12 @@ def source_links(soup, base, hint):
         if urlparse(target).scheme not in ('http','https'):
             continue
         label = clean(' '.join((el.get_text(' ',strip=True),el.get('title',''),el.get('alt',''),href))).lower()
+        # Visible link label and nearby button text matter more than filename.
+        parent=el.parent
+        context=clean(parent.get_text(' ',strip=True))[:180].lower() if parent else ''
         score = sum(4 for k in MENU_HINTS if k in label)
+        score += sum(2 for k in ('zur wochenkarte','zum wochenmenü','tagesteller','quick-menü','wochenmenü') if k in context)
+        if any(k in label for k in ('pdf','wochenkarte','wochenmenü')):score+=5
         for term in re.findall(r'[\wäöüß]+', hint.lower()):
             if len(term) >= 5 and term in label:
                 score += 3
@@ -114,6 +124,13 @@ def source_links(soup, base, hint):
             continue
         if score >= 4:
             links[target] = max(score, links.get(target, -100))
+    # Some restaurants publish PDF URLs in data attributes or JS click handlers.
+    for el in soup.select('[data-pdf],[data-url],[onclick]'):
+        for raw in (el.get('data-pdf',''),el.get('data-url',''),el.get('onclick','')):
+            for m in re.findall(r'(?:https?://[^\s\"\']+|[/\w.%-]+\.pdf(?:\?[^\s\"\']*)?)',html_lib.unescape(raw),re.I):
+                target=urljoin(base,m.strip('\"\'();'))
+                if urlparse(target).scheme in ('http','https') and target.lower().split('?')[0].endswith('.pdf'):
+                    links[target]=max(links.get(target,0),13)
     return [u for u,_ in sorted(links.items(),key=lambda x:x[1],reverse=True)[:MAX_LINKS]]
 
 
@@ -347,7 +364,7 @@ def valid_source(name,url):
         return False
     # HTML profiles may use a PDF discovered from their page.
     if kind in ('pdf','image') and not any(k in path for k in profile.get('include',())):
-        if not (kind=='pdf' and dated_filename(url)):
+        if not (kind=='pdf' and (dated_filename(url) or name in ('Wohnzimmer','Brauhof','Schwarze Kuchl'))):
             return False
     return True
 
@@ -478,6 +495,8 @@ def main():
     for item in restaurants:
         name=item['name']
         sources=fetch_sources(item['url'],item.get('hint',''))
+        LOG.info('%s: %s Quellen gefunden; PDFs: %s',name,len(sources),
+                 ', '.join(url for url,_ in sources if urlparse(url).path.lower().endswith('.pdf'))[:350] or 'keine')
         dishes,source,mode,reason=select_today(name,sources,today)
         item['menus']={today.isoformat():dishes} if dishes else {}
         item['today_menu']=dishes or []
@@ -486,6 +505,7 @@ def main():
         item['status']='extracted_unverified' if dishes else 'manual_check'
         item['freshness']='current_week_evidence' if dishes else 'not_verified'
         item['note']=('Tagesmenue-Kandidat; manuelle Pruefung empfohlen' if dishes else reason or 'Kein Tagesmenue erkannt')
+        item['diagnostic_sources']=[url for url,_ in sources if urlparse(url).path.lower().endswith('.pdf')][:8]
         item['price']=''
         LOG.info('%s: %s (%s) %s',name,'heute erkannt' if dishes else 'kein Tagesmenue',item['mode'],item['note'] if not dishes else item['menu_source'])
     output={'generated_at':NOW.strftime('%d.%m.%Y %H:%M Europe/Vienna'),'date':today.isoformat(),'restaurants':restaurants}

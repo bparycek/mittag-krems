@@ -1,5 +1,5 @@
 {
-  "generated_at": "11.12.2026 12:36 Europe/Vienna",
+  "generated_at": "11.12.2026 12:44 Europe/Vienna",
   "date": "2026-12-11",
   "restaurants": [
     {
@@ -202,7 +202,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild; Volles Datum in aktueller Woche",
+      "note": "Falscher Quellentyp oder irrelevantes Bild; Aktuelles Datum im PDF",
       "diagnostic_sources": [
         "https://www.schwarze-kuchl.at/wochenmenue/Wochenmen%C3%BCplan.pdf"
       ]
@@ -232,7 +232,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild; Keine nachweisbare aktuelle Woche",
+      "note": "Falscher Quellentyp oder irrelevantes Bild; Aktuelles PDF-Dateidatum",
       "diagnostic_sources": [
         "https://www.wohnzimmer-krems.at/fileadmin/user_upload/wohnzimmer/Wochenkarten_2026/Wochenkarte_Web_11.12.2026.pdf"
       ]
@@ -248,7 +248,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild; Keine nachweisbare aktuelle Woche",
+      "note": "Falscher Quellentyp oder irrelevantes Bild; PDF-Dateidatum ausserhalb des gueltigen Zeitfensters",
       "diagnostic_sources": [
         "https://www.hofbraeu-am-steinertor.at/sites/www.hofbraeu-am-steinertor.at/files/2026-12/Wochenkarte%20HB%2004.12.2026_Web.pdf"
       ]

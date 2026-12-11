@@ -1,5 +1,5 @@
 {
-  "generated_at": "11.12.2026 13:43 Europe/Vienna",
+  "generated_at": "11.12.2026 13:59 Europe/Vienna",
   "date": "2026-12-11",
   "restaurants": [
     {
@@ -257,7 +257,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Datumsangaben nicht aktuell"
+      "note": "Brauhof: keine aktuelle Gueltigkeit im PDF belegt"
     },
     {
       "name": "Mensa Campus Krems",
@@ -270,7 +270,7 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Keine nachweisbare aktuelle Woche"
+      "note": "Keine nachweisbare aktuelle Woche; Mensa: Campus Krems nicht eindeutig bestaetigt"
     },
     {
       "name": "Haileys",

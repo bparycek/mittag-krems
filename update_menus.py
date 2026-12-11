@@ -411,6 +411,27 @@ def clean_today(lines):
     return out[:7]
 
 
+def clean_restaurant_menu(name, dishes):
+    """Conservative text cleanup: remove metadata, repair known OCR artifacts.
+    Never guess a price or invent an ingredient; uncertain prices are removed.
+    """
+    if not dishes:return []
+    result=[]
+    for line in dishes:
+        line=clean(line)
+        line=re.sub(r'^[_|~*\s]+','',line)
+        if re.fullmatch(r'\d{1,2}\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*20\d{2}',line):continue
+        if re.search(r'^(?:allergene|bio-zertifiziert|pdf download|mehr erfahren)',line,re.I):continue
+        if re.search(r'^(?:[A-R]\s*=\s*[^,;]+[,;]?\s*){2,}',line,re.I):continue
+        if name=='Ellinger':
+            line=re.sub(r'\s+(?:oder\s+)?1[01]\d{2}\s*$', '',line)
+            line=re.sub(r'\s*\((?:A|C|D|G|L|O|\W){2,}\)\s*$', '',line,flags=re.I)
+        if name=='Poldi Fitzka':line=re.sub(r'(?<=[a-zäöüß])W$', '',line)
+        if not line or line in result:continue
+        result.append(line)
+    return result
+
+
 def select_today(name, sources, today):
     """Daily-first: explicit current-date entries win. Weekly fallback otherwise.
     Daily evidence is a named weekday/date, not just a random page heading.
@@ -422,7 +443,7 @@ def select_today(name, sources, today):
         if day not in parsed:
             reasons.append(reason)
             continue
-        dishes=clean_today(parsed[day])
+        dishes=clean_restaurant_menu(name,clean_today(parsed[day]))
         if not dishes:
             reasons.append('Keine plausiblen Tagesgerichte')
             continue

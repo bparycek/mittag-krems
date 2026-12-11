@@ -1,5 +1,5 @@
 {
-  "generated_at": "11.12.2026 12:21 Europe/Vienna",
+  "generated_at": "11.12.2026 12:36 Europe/Vienna",
   "date": "2026-12-11",
   "restaurants": [
     {
@@ -21,7 +21,8 @@
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen"
+      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
+      "diagnostic_sources": []
     },
     {
       "name": "Genuss.Spiel Mariandl",
@@ -34,7 +35,8 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein Tagesmenue erkannt"
+      "note": "Kein Tagesmenue erkannt",
+      "diagnostic_sources": []
     },
     {
       "name": "2Stein",
@@ -47,7 +49,8 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "2Stein nennt nur telefonische Tagesangebote"
+      "note": "2Stein nennt nur telefonische Tagesangebote",
+      "diagnostic_sources": []
     },
     {
       "name": "Evi Naturkost",
@@ -68,7 +71,8 @@
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen"
+      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
+      "diagnostic_sources": []
     },
     {
       "name": "Hoppala",
@@ -89,7 +93,8 @@
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen"
+      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
+      "diagnostic_sources": []
     },
     {
       "name": "Markt.Spiel",
@@ -118,7 +123,10 @@
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen"
+      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
+      "diagnostic_sources": [
+        "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW50_2.pdf"
+      ]
     },
     {
       "name": "Poldi Fitzka",
@@ -139,7 +147,8 @@
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen"
+      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
+      "diagnostic_sources": []
     },
     {
       "name": "Salzstadl",
@@ -162,7 +171,11 @@
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen"
+      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
+      "diagnostic_sources": [
+        "https://salzstadl.at/wp-content/uploads/menuplan_kw50.pdf",
+        "https://salzstadl.at/wp-content/uploads/SpeisekarteHERBST20262.pdf"
+      ]
     },
     {
       "name": "Schmids",
@@ -175,7 +188,8 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild"
+      "note": "Falscher Quellentyp oder irrelevantes Bild",
+      "diagnostic_sources": []
     },
     {
       "name": "Schwarze Kuchl",
@@ -188,7 +202,10 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild; Volles Datum in aktueller Woche"
+      "note": "Falscher Quellentyp oder irrelevantes Bild; Volles Datum in aktueller Woche",
+      "diagnostic_sources": [
+        "https://www.schwarze-kuchl.at/wochenmenue/Wochenmen%C3%BCplan.pdf"
+      ]
     },
     {
       "name": "Wellenspiel Donau",
@@ -201,7 +218,8 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein Tagesmenue erkannt"
+      "note": "Kein Tagesmenue erkannt",
+      "diagnostic_sources": []
     },
     {
       "name": "Wohnzimmer",
@@ -214,7 +232,10 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild; Keine nachweisbare aktuelle Woche"
+      "note": "Falscher Quellentyp oder irrelevantes Bild; Keine nachweisbare aktuelle Woche",
+      "diagnostic_sources": [
+        "https://www.wohnzimmer-krems.at/fileadmin/user_upload/wohnzimmer/Wochenkarten_2026/Wochenkarte_Web_11.12.2026.pdf"
+      ]
     },
     {
       "name": "Brauhof",
@@ -227,7 +248,10 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Falscher Quellentyp oder irrelevantes Bild; Keine nachweisbare aktuelle Woche"
+      "note": "Falscher Quellentyp oder irrelevantes Bild; Keine nachweisbare aktuelle Woche",
+      "diagnostic_sources": [
+        "https://www.hofbraeu-am-steinertor.at/sites/www.hofbraeu-am-steinertor.at/files/2026-12/Wochenkarte%20HB%2004.12.2026_Web.pdf"
+      ]
     },
     {
       "name": "Mensa Campus Krems",
@@ -240,7 +264,8 @@
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Keine nachweisbare aktuelle Woche; Standort Krems nicht bestaetigt"
+      "note": "Keine nachweisbare aktuelle Woche; Standort Krems nicht bestaetigt",
+      "diagnostic_sources": []
     },
     {
       "name": "Haileys",
@@ -267,7 +292,10 @@
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen"
+      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
+      "diagnostic_sources": [
+        "https://www.haileys.at/wp-content/uploads/2026/12/achmet-d249b15c1631c05d30cd.pdf"
+      ]
     },
     {
       "name": "Wachaublick Mirador",
@@ -290,7 +318,13 @@
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen"
+      "note": "Tagesmenue-Kandidat; manuelle Pruefung empfohlen",
+      "diagnostic_sources": [
+        "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/Wochenkarte/061226_A4.pdf",
+        "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/mib_2026_wachaublick_Tageskarte_rz4_20-11-26.pdf",
+        "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/mib_2026_wachaublick_Kinderkarte_rz.pdf",
+        "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/Saisonkarte_Wild.pdf"
+      ]
     }
   ]
 }

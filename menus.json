@@ -1,5 +1,5 @@
 {
-  "generated_at": "15.12.2026 11:25 Europe/Vienna",
+  "generated_at": "15.12.2026 13:05 Europe/Vienna",
   "date": "2026-12-15",
   "restaurants": [
     {
@@ -30,11 +30,11 @@
       "menus": {},
       "price": "",
       "today_menu": [],
-      "menu_source": "https://genussspiel.at/",
+      "menu_source": "https://genussspiel.at/wochenkarte/",
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "note": "Abruf fehlgeschlagen: HTTPSConnectionPool(host='genussspiel.at', port=443): Max retries exceeded with url: /wochenkarte/ (Caused by ConnectTimeoutError(<HTTPSConnection(hos"
     },
     {
       "name": "2Stein",
@@ -86,45 +86,27 @@
       "name": "Hoppala",
       "url": "https://www.hoppala.co.at/menueplan/",
       "hint": "Menüplan",
-      "menus": {
-        "2026-12-15": [
-          "Gebackenes Hühnerfilet in Sesampanade mit Butterreis und Kartoffelsalat"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Gebackenes Hühnerfilet in Sesampanade mit Butterreis und Kartoffelsalat"
-      ],
-      "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw51.jpg",
-      "mode": "weekly_fallback",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.hoppala.co.at/menueplan/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Markt.Spiel",
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
-      "menus": {
-        "2026-12-15": [
-          "Linsensuppe",
-          "Rinderwade in Biersaft mit Spätzle und Rotkraut",
-          "Gemüse Gröstl mit Spiegelei und Blattsalat",
-          "Topfenfruchtschnitte"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Linsensuppe",
-        "Rinderwade in Biersaft mit Spätzle und Rotkraut",
-        "Gemüse Gröstl mit Spiegelei und Blattsalat",
-        "Topfenfruchtschnitte"
-      ],
-      "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW50-2.pdf",
-      "mode": "weekly_fallback",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.markt-spiel.at/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Poldi Fitzka",
@@ -221,11 +203,11 @@
       "menus": {},
       "price": "",
       "today_menu": [],
-      "menu_source": "https://www.wellenspiel.at/",
+      "menu_source": "https://www.wellenspiel.at/tagesteller/",
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "note": "Abruf fehlgeschlagen: HTTPSConnectionPool(host='www.wellenspiel.at', port=443): Max retries exceeded with url: /tagesteller/ (Caused by ConnectTimeoutError(<HTTPSConnection"
     },
     {
       "name": "Wohnzimmer",

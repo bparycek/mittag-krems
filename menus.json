@@ -1,5 +1,5 @@
 {
-  "generated_at": "15.12.2026 09:40 Europe/Vienna",
+  "generated_at": "15.12.2026 09:53 Europe/Vienna",
   "date": "2026-12-15",
   "restaurants": [
     {
@@ -47,14 +47,14 @@
       "hint": "HTML",
       "menus": {
         "2026-12-15": [
-          "1- Erdäpfel-Kürbisgratin GF",
-          "2 - Krautfleckerl mit Knofidip VN"
+          "1: Erdäpfel-Kürbisgratin GF",
+          "2: Krautfleckerl mit Knofidip VN"
         ]
       },
       "price": "",
       "today_menu": [
-        "1- Erdäpfel-Kürbisgratin GF",
-        "2 - Krautfleckerl mit Knofidip VN"
+        "1: Erdäpfel-Kürbisgratin GF",
+        "2: Krautfleckerl mit Knofidip VN"
       ],
       "menu_source": "https://www.evinaturkost.eu/wp-content/uploads/2026/12/Menueplan-10.jpg",
       "mode": "daily",
@@ -68,14 +68,12 @@
       "hint": "Menüplan",
       "menus": {
         "2026-12-15": [
-          "Gebackenes Hühnerfilet in Sesampanade",
-          "mit Butterreis und Kartoffelsalat"
+          "Gebackenes Hühnerfilet in Sesampanade mit Butterreis und Kartoffelsalat"
         ]
       },
       "price": "",
       "today_menu": [
-        "Gebackenes Hühnerfilet in Sesampanade",
-        "mit Butterreis und Kartoffelsalat"
+        "Gebackenes Hühnerfilet in Sesampanade mit Butterreis und Kartoffelsalat"
       ],
       "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw51.jpg",
       "mode": "weekly_fallback",
@@ -115,17 +113,15 @@
       "hint": "Zum Wochenmenü",
       "menus": {
         "2026-12-15": [
-          "15. Dezember 2026",
           "Kürbis-Ingwer-Suppe",
-          "Geselchte Maisen auf Kohlrabi-Erbsen-Rahm oder",
+          "Geselchte Maisen auf Kohlrabi-Erbsen-Rahm",
           "Kaspressknödel auf Kraut"
         ]
       },
       "price": "",
       "today_menu": [
-        "15. Dezember 2026",
         "Kürbis-Ingwer-Suppe",
-        "Geselchte Maisen auf Kohlrabi-Erbsen-Rahm oder",
+        "Geselchte Maisen auf Kohlrabi-Erbsen-Rahm",
         "Kaspressknödel auf Kraut"
       ],
       "menu_source": "https://salzstadl.at/wp-content/uploads/menuplan_kw51.pdf",
@@ -138,22 +134,14 @@
       "name": "Schmids",
       "url": "https://truckfouryou.at/schmids-speisen-getraenke/",
       "hint": "Pop-up",
-      "menus": {
-        "2026-12-15": [
-          "1: Handgewickelte Berner Würstel mit Pommes",
-          "2: Gemüse-Lasagne mit mariniertem Blattsalat 7"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "1: Handgewickelte Berner Würstel mit Pommes",
-        "2: Gemüse-Lasagne mit mariniertem Blattsalat 7"
-      ],
-      "menu_source": "https://truckfouryou.at/wp-content/uploads/2026/11/Bowls.png",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://truckfouryou.at/schmids-speisen-getraenke/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
     },
     {
       "name": "Schwarze Kuchl",
@@ -247,14 +235,28 @@
       "name": "Mensa Campus Krems",
       "url": "https://www.mensen.at/standort/mensa-campus-krems/",
       "hint": "Standort prüfen",
-      "menus": {},
+      "menus": {
+        "2026-12-15": [
+          "Herzhaft: Selchfleischknödel, Saftl warmer Krautsalat, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70",
+          "Veggie | Vegan: Kichererbsen Dal, Quinoa Sesam- Topping STUDY Teller € 5,20, Sojabohne u. daraus gewonnene Erzeugnisse, Sellerie u. daraus gewonnene Erzeugnisse, € 6.70, € 6.80, € 7.40, € 6.40",
+          "Herzhaft: Hühnerschnitzel Wiener Art, Erbsenreis, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70",
+          "Veggie | Vegan: Gemüseragout, gebratene Schupfnudeln Feta- Topping STUDY Teller € 5,20, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 6.70, € 6.80, € 7.40, € 6.40",
+          "Herzhaft: Linsen mit Speck, Serviettenknödel, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70"
+        ]
+      },
       "price": "",
-      "today_menu": [],
+      "today_menu": [
+        "Herzhaft: Selchfleischknödel, Saftl warmer Krautsalat, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70",
+        "Veggie | Vegan: Kichererbsen Dal, Quinoa Sesam- Topping STUDY Teller € 5,20, Sojabohne u. daraus gewonnene Erzeugnisse, Sellerie u. daraus gewonnene Erzeugnisse, € 6.70, € 6.80, € 7.40, € 6.40",
+        "Herzhaft: Hühnerschnitzel Wiener Art, Erbsenreis, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70",
+        "Veggie | Vegan: Gemüseragout, gebratene Schupfnudeln Feta- Topping STUDY Teller € 5,20, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 6.70, € 6.80, € 7.40, € 6.40",
+        "Herzhaft: Linsen mit Speck, Serviettenknödel, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70"
+      ],
       "menu_source": "https://www.mensen.at/standort/mensa-campus-krems/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
+      "mode": "daily_undated",
+      "status": "extracted_unverified",
+      "freshness": "page_says_current",
+      "note": "Aktueller Speiseplan laut Webseite (ohne Datumsangabe); bitte pruefen"
     },
     {
       "name": "Haileys",
@@ -263,19 +265,15 @@
       "menus": {
         "2026-12-15": [
           "Klare Rindsuppe mit Schöberl",
-          "Asiatische Reispfanne",
-          "mit Rindfleisch, Hühnerfleisch und knackigem Gemüse",
-          "Herzhaftes Tiroler Gröstl",
-          "mit Spiegelei"
+          "Asiatische Reispfanne mit Rindfleisch, Hühnerfleisch und knackigem Gemüse",
+          "Herzhaftes Tiroler Gröstl mit Spiegelei"
         ]
       },
       "price": "",
       "today_menu": [
         "Klare Rindsuppe mit Schöberl",
-        "Asiatische Reispfanne",
-        "mit Rindfleisch, Hühnerfleisch und knackigem Gemüse",
-        "Herzhaftes Tiroler Gröstl",
-        "mit Spiegelei"
+        "Asiatische Reispfanne mit Rindfleisch, Hühnerfleisch und knackigem Gemüse",
+        "Herzhaftes Tiroler Gröstl mit Spiegelei"
       ],
       "menu_source": "https://www.haileys.at/wp-content/uploads/2026/12/achmet-5a67f6e4b4677e059484.pdf",
       "mode": "daily",

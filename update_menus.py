@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Mittagsmenues Krems - Version 5.9
+"""Mittagsmenues Krems - Version 5.10
+
+Neu in 5.10: Schmids-Wochenkarte (mit Original-JPEG getestet). Die schwarzen
+Tagesbalken werden per Pixelanalyse gefunden, einzeln invertiert gelesen und die
+Gerichte anhand ihrer Hoehe zwischen den Balken dem Tag zugeordnet.
+
+Version 5.9:
 
 Neu in 5.9:
 - Schmids: Tagesueberschriften stehen weiss auf schwarz und wurden von der OCR nicht
@@ -169,6 +175,85 @@ def ocr_with_inverted_headers(data):
     heads = [(y, t) for y, t in inverted if DAY.search(t) and DATE.search(t)]
     lines = [(y, t) for y, t in normal if not (DAY.search(t) and DATE.search(t))] + heads
     return '\n'.join(t for _, t in sorted(lines))
+
+
+def schmids_card(data):
+    """Liefert {datum: [gericht1, gericht2]} aus der Schmids-Wochenkarte oder {}."""
+    import numpy as np
+    try:
+        im = Image.open(io.BytesIO(data)).convert('L')
+    except Exception:
+        return {}
+    if im.width < 900:
+        sc = 1200 / im.width
+        im = im.resize((int(im.width * sc), int(im.height * sc)))
+    a = np.array(im)
+    H, W = a.shape
+    dark = a < 70
+    band = dark[:, int(W * .33):int(W * .60)].mean(1)
+    rows, bars, start, prev = np.where(band > .4)[0], [], None, None
+    for r in rows:
+        if start is None or r > prev + 3:
+            if start is not None and prev - start > H * .008:
+                bars.append((start, prev))
+            start = r
+        prev = r
+    if start is not None and prev - start > H * .008:
+        bars.append((start, prev))
+    lang = 'deu+eng' if 'deu' in pytesseract.get_languages() else 'eng'
+    heads = []
+    for y0, y1 in bars:
+        cols = np.where(dark[y0:y1 + 1].mean(0) > .5)[0]
+        if not len(cols):
+            continue
+        x0, x1 = int(cols.min()), int(cols.max())
+        crop = ImageOps.invert(im.crop((x0, y0, x1, y1 + 1)))
+        crop = crop.resize((crop.width * 3, crop.height * 3))
+        t = pytesseract.image_to_string(crop, lang=lang, config='--psm 7')
+        m = re.search(r'(\d{1,2})\D{1,3}(\d{1,2})\D{1,3}(20\d{2})', t)
+        d = None
+        if m:
+            try:
+                d = dt.date(int(m[3]), int(m[2]), int(m[1]))
+            except ValueError:
+                d = None
+        heads.append([y0, y1, d, t.strip()])
+    # Datum aus Nachbarbalken ergaenzen, falls einer unleserlich ist (Mo-Fr fortlaufend)
+    for i, h in enumerate(heads):
+        if h[2] is None:
+            for j, o in enumerate(heads):
+                if o[2]:
+                    h[2] = o[2] + dt.timedelta(days=i - j)
+                    break
+    LOG.info('Schmids-Balken: %s', [(h[3], str(h[2])) for h in heads])
+    if len(heads) < 3:
+        return {}
+    data_lines = pytesseract.image_to_data(ImageEnhance.Contrast(im).enhance(1.5), lang=lang, config='--psm 6',
+                                           output_type=pytesseract.Output.DICT)
+    lines = {}
+    for i, w in enumerate(data_lines['text']):
+        if w.strip() and data_lines['left'][i] < W * .75:
+            k = (data_lines['block_num'][i], data_lines['par_num'][i], data_lines['line_num'][i])
+            e = lines.setdefault(k, [data_lines['top'][i], []])
+            e[1].append(w)
+    lines = sorted((y, ' '.join(ws)) for y, ws in lines.values())
+    result = {}
+    for i, h in enumerate(heads):
+        bottom = heads[i + 1][0] if i + 1 < len(heads) else H * .86
+        dishes = []
+        for y, t in lines:
+            if h[1] < y < bottom:
+                if any(w in t.lower() for w in ('vorbestell', 'vegetarisch', 'schmids.at')):
+                    break
+                t = clean(re.sub(r'[^\wäöüßÄÖÜ,.:\- ]', '', t))
+                t = re.sub(r'\s+\S{1,3}$', '', t) if not re.search(r'\w{4,}$', t) else t
+                if re.match(r'^[12]\s*[:;.]', t):
+                    dishes.append(re.sub(r'^([12])\s*[:;.]\s*', r'\1: ', t))
+                elif dishes and len(t) > 3:
+                    dishes[-1] += ' ' + t
+        if h[2] and dishes:
+            result[h[2]] = dishes
+    return result
 
 
 def pdf_text(data):
@@ -627,9 +712,10 @@ def browser_sources(name, url):
                                 seen_src.add(src)
                                 full = get(urljoin(page.url, src))
                                 if full and full[1].startswith('image/'):
-                                    t = ocr_with_inverted_headers(full[2])
-                                    if 'mittagst' in t.lower():
-                                        results.append((page.url + '#mittagsteller-popup-orig', t))
+                                    card = schmids_card(full[2])
+                                    if TODAY in card:
+                                        results.append((page.url + '#mittagsteller-card',
+                                                        json.dumps(card[TODAY], ensure_ascii=False)))
                             # 2) Screenshot des Elements
                             t = ocr_with_inverted_headers(el.screenshot(timeout=10000))
                             if 'mittagst' in t.lower():
@@ -667,6 +753,8 @@ def browser_sources(name, url):
 
 
 def schmids_menu(url, text):
+    if url.endswith('#mittagsteller-card'):
+        return json.loads(text), 'daily'
     if '#mittagsteller-popup' not in url:
         return None
     LOG.info('Schmids-Kandidat %s, OCR-Anfang: %s', url.rsplit('#', 1)[-1], clean(text)[:160])

@@ -23,10 +23,13 @@ jobs:
           pip install -r requirements.txt
           pip install 'playwright>=1.48,<2'
           python -m playwright install chromium
-      - name: Read restaurant menus
-        env:
-          SCHEDULED_RUN: ${{ github.event_name == 'schedule' && '1' || '0' }}
-        run: python update_menus.py
+    - name: Read restaurant menus
+  env:
+    SCHEDULED_RUN: ${{ github.event_name == 'schedule' && '1' || '0' }}
+  run: |
+    python patch_schmids_v5_12.py
+    python update_menus.py
+
       - name: Save menus
         run: |
           git config user.name github-actions[bot]

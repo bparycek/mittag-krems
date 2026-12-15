@@ -1,19 +1,27 @@
 {
-  "generated_at": "15.12.2026 09:53 Europe/Vienna",
+  "generated_at": "15.12.2026 10:06 Europe/Vienna",
   "date": "2026-12-15",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
-      "menus": {},
+      "menus": {
+        "2026-12-15": [
+          "Tagessuppe",
+          "Reisfleisch mit Blattsalat"
+        ]
+      },
       "price": "",
-      "today_menu": [],
-      "menu_source": "https://www.fleischer-ellinger.at/menue/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "today_menu": [
+        "Tagessuppe",
+        "Reisfleisch mit Blattsalat"
+      ],
+      "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW51-724x1024.jpg",
+      "mode": "daily",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Genuss.Spiel Mariandl",
@@ -85,27 +93,49 @@
       "name": "Markt.Spiel",
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
-      "menus": {},
+      "menus": {
+        "2026-12-15": [
+          "Linsensuppe",
+          "Rinderwade in Biersaft mit Spätzle und Rotkraut",
+          "Gemüse Gröstl mit Spiegelei und Blattsalat",
+          "Topfenfruchtschnitte"
+        ]
+      },
       "price": "",
-      "today_menu": [],
-      "menu_source": "https://www.markt-spiel.at/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "today_menu": [
+        "Linsensuppe",
+        "Rinderwade in Biersaft mit Spätzle und Rotkraut",
+        "Gemüse Gröstl mit Spiegelei und Blattsalat",
+        "Topfenfruchtschnitte"
+      ],
+      "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW50-2.pdf",
+      "mode": "weekly_fallback",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Poldi Fitzka",
       "url": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
       "hint": "Wochenkarte",
-      "menus": {},
+      "menus": {
+        "2026-12-15": [
+          "1: Schweinsbratl vom Schopf, Erdäpfelknödel, warmer Krautsalat, Saftl",
+          "2: Pilzrisotto, Crème fraîche, geschmolzene Paradeiser",
+          "Wochengericht: Schweinsfilet, Pfeffersauce, Kroketten, Grillgemüse"
+        ]
+      },
       "price": "",
-      "today_menu": [],
+      "today_menu": [
+        "1: Schweinsbratl vom Schopf, Erdäpfelknödel, warmer Krautsalat, Saftl",
+        "2: Pilzrisotto, Crème fraîche, geschmolzene Paradeiser",
+        "Wochengericht: Schweinsfilet, Pfeffersauce, Kroketten, Grillgemüse"
+      ],
       "menu_source": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "mode": "daily",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Salzstadl",
@@ -147,14 +177,22 @@
       "name": "Schwarze Kuchl",
       "url": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
       "hint": "PDF",
-      "menus": {},
+      "menus": {
+        "2026-12-15": [
+          "Klare Rindsuppe Einlage",
+          "Hühnercordonbleu, Erdäpfelsalat (Menü € 13,80)"
+        ]
+      },
       "price": "",
-      "today_menu": [],
-      "menu_source": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
+      "today_menu": [
+        "Klare Rindsuppe Einlage",
+        "Hühnercordonbleu, Erdäpfelsalat (Menü € 13,80)"
+      ],
+      "menu_source": "https://www.schwarze-kuchl.at/wochenmenue/Wochenmen%C3%BCplan.pdf",
+      "mode": "daily",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Wellenspiel Donau",

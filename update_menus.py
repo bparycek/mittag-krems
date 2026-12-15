@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Mittagsmenues Krems - Version 5.6
+"""Mittagsmenues Krems - Version 5.7
+
+Neu in 5.7 (anhand echter Dateien vom 15.12.2026 getestet):
+- Gueltigkeitszeitraum im Dokument (z.B. 14.12.-18.12.2026) hat Vorrang vor dem
+  Dateinamen (Markt.Spiel heisst KW50-2, gilt aber fuer KW51).
+- Ellinger: eigener Parser fuer die Bild-Tabelle (Datum + Gericht in einer Zeile).
+- Poldi Fitzka: PDF "DRUCK Wochenplan A4" wird verfolgt und positionsbasiert gelesen.
+- Schwarze Kuchl: Zeilen werden ueber den Zeitraum im Kopf den Tagen zugeordnet
+  (funktioniert auch mit 4 statt 5 Tagen).
+- Allergencodes (A,C,G,L) und "oder"-Zeilen werden entfernt.
+
+Version 5.6:
 Drop-in-Ersatz fuer update_menus.py (verwendet restaurants.json, schreibt menus.json).
 
 Aenderungen gegenueber 5.5:
@@ -55,6 +66,25 @@ NOISE = ('datenschutz', 'impressum', 'cookie', 'newsletter', 'instagram', 'faceb
          'telefonisch', 'öffnungszeiten', 'reservierung', 'pdf download', 'bio-zertifiziert', 'mehr erfahren',
          'jubiläum', 'änderungen vorbehalten', 'allergene', 'tagesangebote erfahren')
 CLOSED = ('geschlossen', 'feiertag', 'ruhetag', 'maria empfängnis')
+ALLERGEN_LINE = re.compile(r'^[_\s]*[A-R](\s*,\s*[A-R])*[_\s]*$')
+ALLERGEN_TAIL = re.compile(r'\s+[A-R](\s*,\s*[A-R]){1,}\s*$')
+PDF_URLS = set()
+
+
+def doc_range(text):
+    """Gueltigkeitszeitraum wie '14.12.-18.12.2026', '..15.12.2026 - .18.12..2026',
+    'Woche 1 4 . - 1 8 . 1 2 . 2026' (Leerzeichen werden ignoriert)."""
+    compact = re.sub(r'\s+', '', text)
+    pat = r'(?<!\d)(\d{1,2})\.(?:(\d{1,2})\.(?:(20\d{2}))?)?[-–]+(?:bis)?\.*(\d{1,2})\.(\d{1,2})\.+(20\d{2})'
+    for m in re.finditer(pat, compact):
+        try:
+            end = dt.date(int(m[6]), int(m[5]), int(m[4]))
+            start = dt.date(int(m[3] or m[6]), int(m[2] or m[5]), int(m[1]))
+        except ValueError:
+            continue
+        if dt.timedelta(0) <= end - start <= dt.timedelta(days=14):
+            return start, end
+    return None
 
 
 def clean(s):
@@ -130,8 +160,10 @@ def find_links(soup, base, hint):
             score = sum(4 for w in KEYWORDS if w in (label + ' ' + path))
             if path.endswith(('.pdf', '.png', '.jpg', '.jpeg', '.webp')):
                 score += 4
-            if any(w in label for w in ('wochenkarte', 'wochenmenü', 'tagesteller', 'mittagsteller')):
+            if any(w in label for w in ('wochenkarte', 'wochenmenü', 'tagesteller', 'mittagsteller', 'quick')):
                 score += 6
+            if 'druck' in label and ('wochen' in label or 'plan' in label):
+                score += 12  # Poldi Fitzka: 'DRUCK Wochenplan A4'
             if any(w in (label + ' ' + path) for w in ('impressum', 'datenschutz', 'pastrami', 'logo', 'icon',
                                                          'burger', '2020-', '2021-')):
                 score -= 12
@@ -152,7 +184,8 @@ def fetch_sources(url, hint):
             continue
         actual, mime, body = res
         path = urlparse(actual).path.lower()
-        if 'pdf' in mime or path.endswith('.pdf'):
+        if 'pdf' in mime or path.endswith('.pdf') or body[:5] == b'%PDF-':
+            PDF_URLS.add(actual)
             text = pdf_text(body)
         elif mime.startswith('image/') or path.endswith(('.jpg', '.jpeg', '.png', '.webp')):
             text = ocr(body)
@@ -217,6 +250,9 @@ def in_week(d):
 
 
 def current(url, text):
+    rng = doc_range(text)
+    if rng:  # gedruckter Zeitraum schlaegt Dateinamen
+        return rng[0] <= TODAY <= rng[1]
     wk, cw = week_filename(url), TODAY.isocalendar().week
     if wk is not None and wk != cw:
         return False
@@ -274,9 +310,11 @@ def parse_days(text):
             if any(w in nxt.lower() for w in CLOSED):
                 dishes = ['Geschlossen / Feiertag']
                 break
+            if ALLERGEN_LINE.match(nxt) or nxt.strip('_ ').lower() == 'oder':
+                continue
             if 8 <= len(nxt) <= 145 and not any(w in nxt.lower() for w in NOISE):
                 dishes.append(nxt)
-            if len(dishes) >= 6:
+            if len(dishes) >= 10:
                 break
         if any(w in line.lower() for w in CLOSED):
             dishes = ['Geschlossen / Feiertag']
@@ -289,9 +327,9 @@ def parse_days(text):
 def clean_dishes(name, lines):
     out = []
     for line in lines:
-        line = clean(line)
+        line = clean(ALLERGEN_TAIL.sub('', clean(line)))
         low = line.lower()
-        if not line or any(x in low for x in NOISE):
+        if not line or ALLERGEN_LINE.match(line) or low.strip('_ ') == 'oder' or any(x in low for x in NOISE):
             continue
         # reine Datumszeilen: 15.12.2026 / 15. Dezember 2026 / Dienstag, 15.12.
         rest = clean(LONG_DATE.sub('', DATE.sub('', DAY.sub('', line))))
@@ -310,7 +348,12 @@ def clean_dishes(name, lines):
         line = re.sub(r'^([12])\s*[-–.:]\s*', r'\1: ', line)  # einheitliche Nummerierung
         line = re.sub(r'\s+oder$', '', line, flags=re.I)
         # Beilagenzeile an vorheriges Gericht anhaengen
-        if out and re.match(r'^(mit|und|dazu|auf)\s', line, re.I) and out[-1] != 'Geschlossen / Feiertag':
+        if not out and re.match(r'^von\s', line, re.I):
+            continue  # verwaiste Beschreibung ('von der Konditorei ...')
+        if out and out[-1].endswith(','):
+            out[-1] = out[-1] + ' ' + line
+            continue
+        if out and re.match(r'^(mit|und|dazu|auf|von)\s', line, re.I) and out[-1] != 'Geschlossen / Feiertag':
             out[-1] = out[-1] + ' ' + line
             continue
         if line.lower() == 'oder':
@@ -372,43 +415,130 @@ def weekly_pdf(name, url):
     return (found, 'weekly_selection') if len(found) >= 3 else None
 
 
+def pdf_lines(raw):
+    page = fitz.open(stream=raw, filetype='pdf')[0]
+    out = []
+    for b in page.get_text('dict')['blocks']:
+        for l in b.get('lines', []):
+            t = clean(''.join(sp['text'] for sp in l['spans']))
+            if t:
+                out.append((l['bbox'][0], l['bbox'][1], l['bbox'][2], l['bbox'][3], t))
+    return page, out
+
+
+PRICE = re.compile(r'€\s*\d+[,.]\d{2}')
+
+
 def schwarze_pdf(url):
-    """Positionsbasierter Parser: die Tagesgerichte stehen in 5 Zeilenbloecken (Mo-Fr).
-    Die Wochentagsnamen sind Grafiken, daher Zuordnung ueber die Reihenfolge der Bloecke.
-    Bei abweichender Anzahl Bloecke wird bewusst nichts ausgegeben."""
-    if TODAY.weekday() > 4:
-        return None
+    """Kopfzeile nennt den Zeitraum (z.B. 15.12.-18.12.). Die Tagesmenues stehen als
+    Zeilengruppen mit gleichem Menuepreis untereinander; Gruppe i = Tag i des Zeitraums.
+    Wochentagsnamen sind Grafiken und werden nicht benoetigt. Passt die Anzahl der
+    Gruppen nicht zur Anzahl der Tage, wird nichts ausgegeben."""
     res = get(url)
     if not res:
         return None
     try:
-        page = fitz.open(stream=res[2], filetype='pdf')[0]
+        page, lines = pdf_lines(res[2])
     except Exception:
         return None
-    h = page.rect.height
-    blocks = [b for b in page.get_text('blocks') if len(b) > 4 and isinstance(b[4], str) and b[4].strip()]
-    header = ''.join(b[4] for b in blocks if b[1] < h * .18).replace(' ', '')
-    if not any(in_week(d) for d in dated_text(header)):
-        LOG.info('Schwarze Kuchl: Kopfzeile ohne Datum der aktuellen Woche')
+    rng = doc_range(' '.join(t for *_, t in lines if _[1] < page.rect.height * .2))
+    if not rng or not rng[0] <= TODAY <= rng[1]:
+        LOG.info('Schwarze Kuchl: Zeitraum fehlt oder nicht aktuell (%s)', rng)
         return None
-    # Tagesbereich: untere Seitenhaelfte, ohne die Tagesempfehlung (enthaelt Preise > 15 EUR)
-    area = [b for b in blocks if h * .40 <= b[1] <= h * .95]
-    area.sort(key=lambda b: b[1])
-    rows, last_y = [], None
-    for b in area:
-        if last_y is None or b[1] - last_y > h * .035:
+    prices = [PRICE.search(t).group(0).replace(' ', '') for *_, t in lines if PRICE.search(t)]
+    if not prices:
+        return None
+    menu_price = max(set(prices), key=prices.count)
+    anchors = [l for l in lines if PRICE.search(l[4]) and PRICE.search(l[4]).group(0).replace(' ', '') == menu_price]
+    top = min(a[1] for a in anchors) - 30
+    body = sorted([l for l in lines if l[1] >= top and 'schöne woche' not in l[4].lower()
+                   and 'team der' not in l[4].lower()], key=lambda l: l[1])
+    rows, bottom = [], None
+    for l in body:
+        if bottom is None or l[1] - bottom > 8:
             rows.append([])
-        rows[-1].append(b)
-        last_y = b[3]
-    rows = [r for r in rows if any(re.search(r'[a-zäöü]{4}', x[4], re.I) for x in r)]
-    rows = rows[-5:]
-    if len(rows) != 5:
-        LOG.info('Schwarze Kuchl: %s statt 5 Tagesbloecke erkannt -> kein Menue', len(rows))
+            bottom = l[3]
+        rows[-1].append(l)
+        bottom = max(bottom, l[3])
+    ndays = (rng[1] - rng[0]).days + 1
+    if len(rows) != ndays:
+        LOG.info('Schwarze Kuchl: %s Menuezeilen fuer %s Tage -> kein Menue', len(rows), ndays)
         return None
-    row = sorted(rows[TODAY.weekday()], key=lambda b: (b[1], b[0]))
-    lines = [clean(t) for b in row for t in b[4].splitlines()]
-    lines = [x for x in lines if x and not re.fullmatch(r'[€\d,. ]+', x)]
-    return (lines, 'daily') if len(lines) >= 2 else None
+    row = rows[(TODAY - rng[0]).days]
+    texts = [clean(PRICE.sub('', l[4])) for l in sorted(row, key=lambda l: l[1])]
+    texts = [t for t in texts if len(t) > 2]
+    if len(texts) < 2:
+        return None
+    return [texts[0], ', '.join(texts[1:]) + ' (Menü ' + menu_price.replace('€', '€ ') + ')'], 'daily'
+
+
+DAY_HEAD = re.compile(r'^(MONTAG|DIENSTAG|MITTWOCH|DONNERSTAG|FREITAG|SAMSTAG|SONNTAG),?\s*(\d{1,2})\.(\d{1,2})\.(20\d{2})', re.I)
+
+
+def poldi_pdf(url):
+    """Textreihenfolge im PDF ist durcheinander -> Zuordnung ueber die Position:
+    alles zwischen der heutigen Tagesueberschrift und der naechsten Ueberschrift."""
+    res = get(url)
+    if not res:
+        return None
+    try:
+        page, lines = pdf_lines(res[2])
+    except Exception:
+        return None
+    heads = []
+    for l in lines:
+        m = DAY_HEAD.match(l[4])
+        if m:
+            try:
+                heads.append((l[1], l[3], dt.date(int(m[4]), int(m[3]), int(m[2]))))
+            except ValueError:
+                pass
+    heads.sort()
+    today = [h for h in heads if h[2] == TODAY]
+    if not today:
+        return None
+    y0, y1 = today[0][1], min([h[0] for h in heads if h[0] > today[0][0]] or [page.rect.height])
+    body = [l for l in lines if y0 - 1 <= l[1] < y1 and l[0] < page.rect.width * .75]  # ohne M1|M2-Kreis
+    dishes = [l[4] for l in sorted(body, key=lambda l: l[1])]
+    if any('ruhetag' in d.lower() for d in dishes):
+        return ['Geschlossen / Ruhetag'], 'daily'
+    dishes = [re.sub(r'^([12])\.\s*', r'\1: ', d) for d in dishes if re.match(r'^[12]\.', d)]
+    if len(dishes) < 1:
+        return None
+    # Wochengericht als Zusatz
+    for i, l in enumerate(sorted(lines, key=lambda l: l[1])):
+        if 'wochengericht' in l[4].lower().replace(' ', ''):
+            nxt = [x for x in lines if l[3] - 1 <= x[1] < l[3] + 30 and not PRICE.fullmatch(x[4])]
+            if nxt:
+                dishes.append('Wochengericht: ' + clean(PRICE.sub('', nxt[0][4])))
+            break
+    return dishes, 'daily'
+
+
+def ellinger_menu(text):
+    """Bild-Tabelle: 'Dienstag  Tagessuppe' / '15.12.2026 | Reisfleisch ... (A) 11,20'.
+    Datum und Gericht stehen in derselben Zeile; das OCR-Jahr ist oft fehlerhaft,
+    daher wird nur Tag+Monat verglichen."""
+    lines = [clean(x) for x in text.splitlines() if clean(x)]
+    for i, line in enumerate(lines):
+        m = re.match(r'^\|?\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*\d{2,4}\s*\|?\s*(.*)$', line)
+        if not m or (int(m[1]), int(m[2])) != (TODAY.day, TODAY.month):
+            continue
+        parts = [m[3]]
+        for nxt in lines[i + 1:i + 3]:
+            if DAY.match(nxt) or re.match(r'^\|?\s*\d{1,2}\s*\.\s*\d{1,2}', nxt) or 'kommen' in nxt.lower():
+                break
+            parts.append(nxt)
+        dish = ' '.join(parts)
+        dish = re.sub(r'\([A-ZÄÖÜ ,.]{1,15}\)', '', dish)             # Allergene
+        dish = dish.replace('|', ' ').replace('mit,', 'mit')
+        dish = re.sub(r'(\s+(\S*\d\S*|[^\wäöüß\s]+|[A-Z]{1,3}))+\s*$', '', clean(dish))  # Preis/OCR-Reste
+        dish = re.sub(r'\s+(?:[^\wäöüß\s]+\s+)?\d{3,4}(?=\s|$)', ' ', dish)  # '© 1150'
+        dish = re.sub(r'\s+[^\wäöüß\s]+(?=\s)', '', dish)
+        dish = clean(re.sub(r'\s+', ' ', dish))
+        if len(dish) > 8:
+            return ['Tagessuppe', dish], 'daily'
+    return None
 
 
 # ---------------------------------------------------------------- Browser (Schmids, Mensa)
@@ -521,16 +651,22 @@ def choose(name, sources):
     for url, text in sources:
         path = urlparse(url).path.lower()
         result = None
-        if name in ('Brauhof', 'Wohnzimmer') and path.endswith('.pdf'):
+        is_pdf = url in PDF_URLS or path.endswith('.pdf')
+        if name in ('Brauhof', 'Wohnzimmer') and is_pdf:
             result = weekly_pdf(name, url)
-        elif name == 'Schwarze Kuchl' and path.endswith('.pdf'):
+        elif name == 'Schwarze Kuchl' and is_pdf:
             result = schwarze_pdf(url)
+        elif name == 'Poldi Fitzka' and is_pdf:
+            result = poldi_pdf(url)
+        elif name == 'Ellinger':
+            result = ellinger_menu(text)
         elif name == 'Schmids':
             result = schmids_menu(url, text)
         elif name == 'Mensa Campus Krems':
             result = mensa_menu(url, text)
         if result:
-            dishes = clean_dishes(name, result[0]) if result[1] != 'weekly_selection' else result[0]
+            dishes = result[0] if result[1] == 'weekly_selection' or name in ('Ellinger', 'Poldi Fitzka', 'Schwarze Kuchl') \
+                else clean_dishes(name, result[0])
             if dishes:
                 return dishes, url, result[1], ''
     if name in ('Brauhof', 'Wohnzimmer', 'Schwarze Kuchl', 'Schmids', 'Mensa Campus Krems'):

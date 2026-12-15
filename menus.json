@@ -1,5 +1,5 @@
 {
-  "generated_at": "15.12.2026 10:16 Europe/Vienna",
+  "generated_at": "15.12.2026 10:34 Europe/Vienna",
   "date": "2026-12-15",
   "restaurants": [
     {
@@ -275,20 +275,14 @@
       "hint": "Standort prüfen",
       "menus": {
         "2026-12-15": [
-          "Herzhaft: Selchfleischknödel, Saftl warmer Krautsalat, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70",
-          "Veggie | Vegan: Kichererbsen Dal, Quinoa Sesam- Topping STUDY Teller € 5,20, Sojabohne u. daraus gewonnene Erzeugnisse, Sellerie u. daraus gewonnene Erzeugnisse, € 6.70, € 6.80, € 7.40, € 6.40",
-          "Herzhaft: Hühnerschnitzel Wiener Art, Erbsenreis, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70",
-          "Veggie | Vegan: Gemüseragout, gebratene Schupfnudeln Feta- Topping STUDY Teller € 5,20, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 6.70, € 6.80, € 7.40, € 6.40",
-          "Herzhaft: Linsen mit Speck, Serviettenknödel, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70"
+          "Herzhaft: Selchfleischknödel, Saftl warmer Krautsalat (€ 7,70)",
+          "Veggie | Vegan: Kichererbsen Dal, Quinoa Sesam-Topping (€ 6,70)"
         ]
       },
       "price": "",
       "today_menu": [
-        "Herzhaft: Selchfleischknödel, Saftl warmer Krautsalat, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70",
-        "Veggie | Vegan: Kichererbsen Dal, Quinoa Sesam- Topping STUDY Teller € 5,20, Sojabohne u. daraus gewonnene Erzeugnisse, Sellerie u. daraus gewonnene Erzeugnisse, € 6.70, € 6.80, € 7.40, € 6.40",
-        "Herzhaft: Hühnerschnitzel Wiener Art, Erbsenreis, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70",
-        "Veggie | Vegan: Gemüseragout, gebratene Schupfnudeln Feta- Topping STUDY Teller € 5,20, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 6.70, € 6.80, € 7.40, € 6.40",
-        "Herzhaft: Linsen mit Speck, Serviettenknödel, Glutenhaltiges Getreide, Eier u. daraus gewonnene Erzeugnisse, € 7.70"
+        "Herzhaft: Selchfleischknödel, Saftl warmer Krautsalat (€ 7,70)",
+        "Veggie | Vegan: Kichererbsen Dal, Quinoa Sesam-Topping (€ 6,70)"
       ],
       "menu_source": "https://www.mensen.at/standort/mensa-campus-krems/",
       "mode": "daily_undated",

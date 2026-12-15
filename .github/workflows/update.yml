@@ -22,7 +22,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install 'playwright>=1.48,<2'
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Read restaurant menus
         env:
           SCHEDULED_RUN: ${{ github.event_name == 'schedule' && '1' || '0' }}

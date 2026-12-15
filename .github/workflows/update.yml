@@ -36,6 +36,7 @@ jobs:
         run: |
           python patch_schmids_v5_12.py
           python update_menus.py
+          python extra_restaurants.py
 
       - name: Save menus
         run: |

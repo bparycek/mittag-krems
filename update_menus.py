@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Mittagsmenues Krems - Version 5.8
+"""Mittagsmenues Krems - Version 5.9
+
+Neu in 5.9:
+- Schmids: Tagesueberschriften stehen weiss auf schwarz und wurden von der OCR nicht
+  gelesen. Das Bild wird zusaetzlich invertiert gelesen; die Ueberschriften werden
+  anhand ihrer Hoehe zwischen die Gerichtszeilen einsortiert.
+- Mensa: nur sichtbarer Text des Speiseplans (keine ausgeblendeten Tage),
+  Allergen-Langtexte und Zusatzpreise entfernt, je Kategorie ein Gericht.
+
+Version 5.8:
 
 Neu in 5.8: Schmids-Popup - mehrere Kandidaten (Popup-Bild in Originalaufloesung,
 Bild-Screenshot, Container-Screenshot) werden gesammelt; der erste, der ein
@@ -127,6 +136,39 @@ def ocr(data):
     except Exception as e:
         LOG.warning('OCR: %s', e)
         return ''
+
+
+def _ocr_lines(im):
+    d = pytesseract.image_to_data(im, lang='deu+eng' if 'deu' in pytesseract.get_languages() else 'eng',
+                                  config='--psm 6', output_type=pytesseract.Output.DICT)
+    rows = {}
+    for i, w in enumerate(d['text']):
+        if w.strip() and float(d['conf'][i]) > 0:
+            key = (d['block_num'][i], d['par_num'][i], d['line_num'][i])
+            r = rows.setdefault(key, [d['top'][i], []])
+            r[0] = min(r[0], d['top'][i])
+            r[1].append(w)
+    return [(y, ' '.join(ws)) for y, ws in rows.values()]
+
+
+def ocr_with_inverted_headers(data):
+    """Normale OCR + OCR des invertierten Bildes. Aus dem invertierten Bild werden nur
+    Wochentags-/Datumszeilen uebernommen (weiss-auf-schwarz-Labels) und nach Hoehe
+    zwischen die normalen Zeilen sortiert."""
+    try:
+        im = Image.open(io.BytesIO(data)).convert('RGB')
+        if im.width < 1500:
+            sc = min(3, 1600 / max(im.width, 1))
+            im = im.resize((int(im.width * sc), int(im.height * sc)))
+        g = ImageOps.grayscale(im)
+        normal = _ocr_lines(ImageEnhance.Contrast(g).enhance(1.5))
+        inverted = _ocr_lines(ImageOps.invert(g))
+    except Exception as e:
+        LOG.warning('OCR invertiert: %s', e)
+        return ''
+    heads = [(y, t) for y, t in inverted if DAY.search(t) and DATE.search(t)]
+    lines = [(y, t) for y, t in normal if not (DAY.search(t) and DATE.search(t))] + heads
+    return '\n'.join(t for _, t in sorted(lines))
 
 
 def pdf_text(data):
@@ -585,11 +627,11 @@ def browser_sources(name, url):
                                 seen_src.add(src)
                                 full = get(urljoin(page.url, src))
                                 if full and full[1].startswith('image/'):
-                                    t = ocr(full[2])
+                                    t = ocr_with_inverted_headers(full[2])
                                     if 'mittagst' in t.lower():
                                         results.append((page.url + '#mittagsteller-popup-orig', t))
                             # 2) Screenshot des Elements
-                            t = ocr(el.screenshot(timeout=10000))
+                            t = ocr_with_inverted_headers(el.screenshot(timeout=10000))
                             if 'mittagst' in t.lower():
                                 results.append((page.url + '#mittagsteller-popup-shot%d' % len(results), t))
                         except Exception:
@@ -602,7 +644,21 @@ def browser_sources(name, url):
                 except Exception:
                     pass
                 page.wait_for_timeout(1500)
-                results.append((page.url, page.locator('body').inner_text(timeout=8000)))
+                visible = page.evaluate("""() => {
+                    const out = []; const W = window.innerWidth;
+                    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                    let n; while ((n = walker.nextNode())) {
+                        const t = n.textContent.trim(); if (!t) continue;
+                        const el = n.parentElement; if (!el) continue;
+                        const cs = getComputedStyle(el);
+                        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
+                        const r = document.createRange(); r.selectNodeContents(n);
+                        const b = r.getBoundingClientRect();
+                        if (b.width < 1 || b.height < 1 || b.left < -5 || b.right > W + 5) continue;
+                        out.push(t);
+                    } return out.join('\\n'); }""")
+                LOG.info('Mensa sichtbarer Text: %s', clean(visible)[:300])
+                results.append((page.url, visible))
             browser.close()
     except Exception as e:
         LOG.warning('%s: Browser-Fallback fehlgeschlagen: %s', name, e)
@@ -629,43 +685,52 @@ def schmids_menu(url, text):
     return (dishes, 'daily') if len(dishes) >= 2 else None
 
 
+ALLERGEN_WORDS = {'krebstiere', 'erdnüsse', 'schalenfrüchte', 'sellerie', 'senf', 'sesam', 'sesamsamen',
+                  'lupinen', 'weichtiere', 'schwefeldioxid', 'sulfite', 'laktose', 'milch', 'fisch', 'eier', 'soja'}
+
+
 def mensa_menu(url, text):
-    """Nur der Block 'Aktueller Speiseplan' der Seite Mensa Campus Krems.
-    Die Seite zeigt kein Datum -> Modus daily_undated (wird im Hinweis vermerkt)."""
-    if 'mensa-campus-krems' not in urlparse(url).path:
-        return None
-    if TODAY.weekday() > 4:
+    """Nur 'Aktueller Speiseplan' der Seite Mensa Campus Krems, je Kategorie das erste
+    (sichtbare) Gericht. Die Seite zeigt kein Datum -> Modus daily_undated."""
+    if 'mensa-campus-krems' not in urlparse(url).path or TODAY.weekday() > 4:
         return None
     low = text.lower()
-    if 'mensa campus krems' not in low or 'aktueller speiseplan' not in low or 'mensa boku' in low:
+    if 'aktueller speiseplan' not in low or 'mensa boku' in low:
         return None
-    # Zeigt die Seite doch ein Datum, muss es heute sein
-    section = text[low.index('aktueller speiseplan'):][:4000]
+    section = text[low.index('aktueller speiseplan'):][:6000]
     shown = dated_text(section)
     if shown and TODAY not in shown:
         return None
     lines = [clean(x) for x in section.splitlines() if clean(x)]
-    out, cat, current_dish = [], None, []
-    stop = ('vorschau', 'standorte', 'speiseplan abo', 'anfahrt', 'newsletter', 'karriere')
+    menus, cat, parts, price = {}, None, [], ''
+
+    def flush():
+        if cat and parts and cat not in menus:
+            menus[cat] = ', '.join(parts) + (' (' + price + ')' if price else '')
+
     for line in lines[1:]:
         l = line.lower()
-        if l.startswith('tagesgericht') or l in ('suppe', 'dessert', 'salat'):
-            if cat and current_dish:
-                out.append(cat + ': ' + ', '.join(current_dish))
-            cat, current_dish = line.replace('Tagesgericht ', ''), []
+        if l.startswith('tagesgericht'):
+            flush()
+            cat, parts, price = line.replace('Tagesgericht ', ''), [], ''
             continue
-        if any(l.startswith(s) for s in stop) and cat:
+        if cat is None:
+            continue
+        if l.startswith(('vorschau', 'standorte', 'speiseplan abo', 'anfahrt', 'newsletter', 'karriere')):
             break
-        if cat is None or line.startswith('(') or re.fullmatch(r'[A-Z ,()]+', line):
+        if line.startswith('(') or 'erzeugnisse' in l or 'glutenhaltig' in l or l in ALLERGEN_WORDS:
             continue
-        if re.fullmatch(r'€\s*[\d.,]+', line):
-            current_dish.append(line)
+        m = re.fullmatch(r'€\s*([\d.,]+)', line)
+        if m:
+            price = price or '€ ' + m[1].replace('.', ',')
             continue
-        if 3 < len(line) < 100 and len(current_dish) < 4:
-            current_dish.append(line)
-    if cat and current_dish:
-        out.append(cat + ': ' + ', '.join(current_dish))
-    return (out[:5], 'daily_undated') if out else None
+        line = re.sub(r'\s*STUDY Teller.*$', '', line).strip()
+        line = re.sub(r'\s*-\s*Topping', '-Topping', line)
+        if 3 < len(line) < 90 and len(parts) < 3 and not price:
+            parts.append(line)
+    flush()
+    out = [k + ': ' + v for k, v in menus.items()]
+    return (out, 'daily_undated') if out else None
 
 
 # ---------------------------------------------------------------- Auswahl

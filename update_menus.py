@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Mittagsmenues Krems - Version 5.7
+"""Mittagsmenues Krems - Version 5.8
+
+Neu in 5.8: Schmids-Popup - mehrere Kandidaten (Popup-Bild in Originalaufloesung,
+Bild-Screenshot, Container-Screenshot) werden gesammelt; der erste, der ein
+Tagesmenue liefert, gewinnt. Screenshots mit doppelter Aufloesung. Diagnose-Log.
+
+Version 5.7:
 
 Neu in 5.7 (anhand echter Dateien vom 15.12.2026 getestet):
 - Gueltigkeitszeitraum im Dokument (z.B. 14.12.-18.12.2026) hat Vorrang vor dem
@@ -552,14 +558,17 @@ def browser_sources(name, url):
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True, args=['--no-sandbox'])
-            page = browser.new_page(locale='de-AT', timezone_id='Europe/Vienna', viewport={'width': 1280, 'height': 900})
+            page = browser.new_page(locale='de-AT', timezone_id='Europe/Vienna', viewport={'width': 1280, 'height': 900},
+                                    device_scale_factor=2)
             page.set_default_timeout(12000)
             page.goto(url, wait_until='domcontentloaded', timeout=35000)
             page.wait_for_timeout(2500)
             if name == 'Schmids':
-                # zuerst echte Popup-Container, erst danach grosse Bilder
-                selectors = ['[role="dialog"]', '.elementor-popup-modal', '.pum-container', '.modal', '.popup',
-                             '.mfp-content', '.fancybox-content', 'img']
+                popups = ['[role="dialog"]', '.elementor-popup-modal', '.pum-container', '.mfp-content',
+                          '.fancybox-content', '.modal', '.popup']
+                # Reihenfolge: Bilder IM Popup, dann Popup-Container, dann grosse Bilder der Seite
+                selectors = [c + ' img' for c in popups] + popups + ['img']
+                seen_src = set()
                 for sel in selectors:
                     loc = page.locator(sel)
                     for i in range(min(loc.count(), 30)):
@@ -568,16 +577,24 @@ def browser_sources(name, url):
                             if not el.is_visible():
                                 continue
                             box = el.bounding_box()
-                            if not box or box['width'] < 350 or box['height'] < 300:
+                            if not box or box['width'] < 300 or box['height'] < 300:
                                 continue
-                            text = ocr(el.screenshot(timeout=10000))
-                            if 'mittagsteller' in text.lower() or 'mittagssteller' in text.lower():
-                                # Quelle = Popup der Seite, nicht das darunterliegende Bild
-                                results.append((page.url + '#mittagsteller-popup', text))
-                                break
+                            src = el.get_attribute('src') or el.get_attribute('data-src') or ''
+                            # 1) Originalbild laden (beste OCR-Qualitaet)
+                            if src and src not in seen_src:
+                                seen_src.add(src)
+                                full = get(urljoin(page.url, src))
+                                if full and full[1].startswith('image/'):
+                                    t = ocr(full[2])
+                                    if 'mittagst' in t.lower():
+                                        results.append((page.url + '#mittagsteller-popup-orig', t))
+                            # 2) Screenshot des Elements
+                            t = ocr(el.screenshot(timeout=10000))
+                            if 'mittagst' in t.lower():
+                                results.append((page.url + '#mittagsteller-popup-shot%d' % len(results), t))
                         except Exception:
                             continue
-                    if results:
+                    if len(results) >= 4:
                         break
             else:
                 try:
@@ -596,10 +613,17 @@ def browser_sources(name, url):
 def schmids_menu(url, text):
     if '#mittagsteller-popup' not in url:
         return None
+    LOG.info('Schmids-Kandidat %s, OCR-Anfang: %s', url.rsplit('#', 1)[-1], clean(text)[:160])
     if TODAY not in dated_text(text) and day_of(text) is None:
         return None
     dishes = parse_days(text).get(TODAY.isoformat(), [])
-    dishes = [x for x in dishes if re.match(r'^\s*[12]\s*[:.]', x) or x == 'Geschlossen / Feiertag']
+    merged = []
+    for x in dishes:
+        if re.match(r'^\s*[12]\s*[:.]', x) or x == 'Geschlossen / Feiertag':
+            merged.append(x)
+        elif merged and re.match(r'^(und|mit|dazu)\s', x, re.I):
+            merged[-1] += ' ' + x  # Folgezeile ('und Knoblauchsauce')
+    dishes = merged
     if dishes == ['Geschlossen / Feiertag']:
         return dishes, 'daily'
     return (dishes, 'daily') if len(dishes) >= 2 else None

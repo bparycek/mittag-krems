@@ -263,6 +263,75 @@ def mensa_menu(url,text):
                 if 9<len(nxt)<100 and not re.fullmatch(r'[€\d., ]+',nxt) and not nxt.startswith('('):out.append(nxt)
     return (list(dict.fromkeys(out))[:6],'daily') if len(out)>=2 else None
 
+def browser_sources(name,url):
+    """Render only the two dynamic sites. Browser failures leave other sites untouched."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        LOG.warning('%s: Playwright fehlt; Browser-Fallback nicht verfuegbar',name)
+        return []
+    results=[]
+    try:
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+            page=browser.new_page(locale='de-AT',timezone_id='Europe/Vienna',viewport={'width':1280,'height':900})
+            page.set_default_timeout(12000)
+            page.goto(url,wait_until='domcontentloaded',timeout=35000)
+            page.wait_for_timeout(2200)
+            if name=='Schmids':
+                # Popup is sometimes opened automatically, sometimes by a menu button.
+                for selector in ('button:has-text("Mittag")','a:has-text("Mittag")','button:has-text("Wochen")','a:has-text("Wochen")'):
+                    try:
+                        loc=page.locator(selector).first
+                        if loc.count() and loc.is_visible():loc.click(timeout=2500);page.wait_for_timeout(700);break
+                    except Exception:pass
+                # Capture only visible popup image assets and lightbox candidates.
+                candidates=page.locator('img, [role="dialog"], .elementor-popup-modal, .modal, .popup')
+                for i in range(min(candidates.count(),40)):
+                    el=candidates.nth(i)
+                    try:
+                        if not el.is_visible():continue
+                        box=el.bounding_box()
+                        if not box or box['width']<350 or box['height']<300:continue
+                        label=(el.get_attribute('alt') or '')+' '+(el.get_attribute('class') or '')
+                        src=el.get_attribute('src') or el.get_attribute('data-src') or ''
+                        if src and any(x in src.lower() for x in ('logo','icon','pastrami')):continue
+                        # Screenshot preserves visual text when popup uses CSS backgrounds.
+                        data=el.screenshot(timeout=10000)
+                        text=ocr(data)
+                        if 'mittagsteller' in text.lower() or 'mittagssteller' in text.lower():
+                            results.append((urljoin(page.url,src) if src else page.url+'#popup',text))
+                    except Exception:continue
+            else:
+                # Only the actual Krems location page, not site-wide other menus.
+                try:page.get_by_text('Aktueller Speiseplan',exact=False).first.wait_for(timeout=10000)
+                except Exception:pass
+                page.wait_for_timeout(1500)
+                heading=page.get_by_text('Aktueller Speiseplan',exact=False).first
+                try:
+                    if heading.count():
+                        section=heading.locator('xpath=ancestor::*[self::section or self::div][2]').inner_text(timeout=5000)
+                        results.append((page.url,section))
+                except Exception:pass
+                # Rendered full page as fallback; never scrape unrelated location URLs.
+                results.append((page.url,page.locator('body').inner_text(timeout=8000)))
+            browser.close()
+    except Exception as e:LOG.warning('%s: Browser-Fallback fehlgeschlagen: %s',name,e)
+    LOG.info('%s: %s Browser-Kandidaten',name,len(results))
+    return results
+
+
+def mensa_rendered(url,text):
+    """Accept only a page clearly labeled Campus Krems with its menu block.
+    A dynamic plan without an explicit date is marked unverified, not published.
+    """
+    if 'mensa-campus-krems' not in urlparse(url).path:return None
+    low=text.lower()
+    if 'mensa campus krems' not in low or 'aktueller speiseplan' not in low:return None
+    if 'mensa boku' in low:return None
+    return mensa_menu(url,text)
+
+
 def choose(name,sources):
     if name=='2Stein':return [],None,None,'Nur telefonische Tagesangebote gefunden'
     for url,text in sources:
@@ -277,7 +346,7 @@ def choose(name,sources):
             result=schmids_menu(url,text)
             if result:return result[0],url,result[1],''
         if name=='Mensa Campus Krems':
-            result=mensa_menu(url,text)
+            result=mensa_rendered(url,text)
             if result:return result[0],url,result[1],''
     if name in ('Brauhof','Wohnzimmer','Schwarze Kuchl','Schmids','Mensa Campus Krems'):
         return [],None,None,'Keine aktuelle, eindeutig zugeordnete Menuequelle'
@@ -301,6 +370,8 @@ def main():
     items=json.loads(config.read_text(encoding='utf-8'))
     for item in items:
         name=item['name'];sources=fetch_sources(item['url'],item.get('hint',''))
+        if name in ('Schmids','Mensa Campus Krems'):
+            sources=browser_sources(name,item['url'])+sources
         LOG.info('%s: %s Quellen gefunden; PDFs: %s',name,len(sources),', '.join(u for u,_ in sources if urlparse(u).path.lower().endswith('.pdf'))[:300] or 'keine')
         dishes,url,mode,reason=choose(name,sources)
         item.update(today_menu=dishes,menus={TODAY.isoformat():dishes} if dishes else {},menu_source=url or item['url'],mode=mode or 'not_available',status='extracted_unverified' if dishes else 'manual_check',freshness='current_week_evidence' if dishes else 'not_verified',note=('Wochenangebot, kein exklusives Tagesmenue' if mode=='weekly_selection' else 'Tagesmenue-Kandidat; bitte pruefen') if dishes else reason,price='')

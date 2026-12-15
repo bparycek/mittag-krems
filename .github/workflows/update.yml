@@ -1,8 +1,6 @@
 name: Update menus
 on:
   schedule:
-    # UTC: 08:15 in winter = 09:15 CET, 09:15 in summer = 11:15 CEST.
-    # Correct 10:15 Vienna: winter 09:15 UTC, summer 08:15 UTC.
     - cron: '15 8,9 * * 1-5'
   workflow_dispatch:
 permissions:
@@ -10,6 +8,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,8 +18,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-deu
-      - name: Install dependencies
-        run: pip install -r requirements.txt
+      - name: Install Python dependencies and browser
+        run: |
+          pip install -r requirements.txt
+          pip install 'playwright>=1.48,<2'
+          python -m playwright install --with-deps chromium
       - name: Read restaurant menus
         env:
           SCHEDULED_RUN: ${{ github.event_name == 'schedule' && '1' || '0' }}

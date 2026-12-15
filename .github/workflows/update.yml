@@ -34,9 +34,10 @@ jobs:
         env:
           SCHEDULED_RUN: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
+          cp menus.json "$RUNNER_TEMP/menus_prev.json"
           python patch_schmids_v5_12.py
-          python update_menus.py
-          python extra_restaurants.py
+          python run_all.py
+          python keep_previous.py "$RUNNER_TEMP/menus_prev.json"
 
       - name: Save menus
         run: |

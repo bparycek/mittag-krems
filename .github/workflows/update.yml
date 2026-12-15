@@ -1,34 +1,41 @@
 name: Update menus
+
 on:
   schedule:
     - cron: '15 8,9 * * 1-5'
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Install OCR
         run: |
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-deu
+
       - name: Install Python dependencies and browser
         run: |
           pip install -r requirements.txt
           pip install 'playwright>=1.48,<2'
           python -m playwright install chromium
-    - name: Read restaurant menus
-  env:
-    SCHEDULED_RUN: ${{ github.event_name == 'schedule' && '1' || '0' }}
-  run: |
-    python patch_schmids_v5_12.py
-    python update_menus.py
+
+      - name: Read restaurant menus
+        env:
+          SCHEDULED_RUN: ${{ github.event_name == 'schedule' && '1' || '0' }}
+        run: |
+          python patch_schmids_v5_12.py
+          python update_menus.py
 
       - name: Save menus
         run: |

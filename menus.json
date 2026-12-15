@@ -1,5 +1,5 @@
 {
-  "generated_at": "15.12.2026 10:39 Europe/Vienna",
+  "generated_at": "15.12.2026 10:57 Europe/Vienna",
   "date": "2026-12-15",
   "restaurants": [
     {
@@ -40,14 +40,26 @@
       "name": "2Stein",
       "url": "https://harrytogo.at/2stein/mittagsmenue/",
       "hint": "HTML",
-      "menus": {},
+      "menus": {
+        "2026-12-15": [
+          "Suppe: Zucchinicremesuppe",
+          "1: Lasagne al Forno mit Blattsalat",
+          "2: Quinoa-Gemüsepfanne mit Babyspinat und Feta (vegetarisch)",
+          "3: FALAFEL BOWL"
+        ]
+      },
       "price": "",
-      "today_menu": [],
+      "today_menu": [
+        "Suppe: Zucchinicremesuppe",
+        "1: Lasagne al Forno mit Blattsalat",
+        "2: Quinoa-Gemüsepfanne mit Babyspinat und Feta (vegetarisch)",
+        "3: FALAFEL BOWL"
+      ],
       "menu_source": "https://harrytogo.at/2stein/mittagsmenue/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Nur telefonische Tagesangebote gefunden"
+      "mode": "daily_undated",
+      "status": "extracted_unverified",
+      "freshness": "page_says_current",
+      "note": "Aktueller Speiseplan laut Webseite (ohne Datumsangabe); bitte pruefen"
     },
     {
       "name": "Evi Naturkost",

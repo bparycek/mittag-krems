@@ -1,5 +1,5 @@
 {
-  "generated_at": "15.12.2026 11:18 Europe/Vienna",
+  "generated_at": "15.12.2026 11:25 Europe/Vienna",
   "date": "2026-12-15",
   "restaurants": [
     {
@@ -176,14 +176,22 @@
       "name": "Schmids",
       "url": "https://truckfouryou.at/schmids-speisen-getraenke/",
       "hint": "Pop-up",
-      "menus": {},
+      "menus": {
+        "2026-12-15": [
+          "1: Handgewickelte Berner Würstel mit Pommes Zwiebeln und Senf",
+          "2: Gemüse-Lasagne mit mariniertem Blattsalat"
+        ]
+      },
       "price": "",
-      "today_menu": [],
+      "today_menu": [
+        "1: Handgewickelte Berner Würstel mit Pommes Zwiebeln und Senf",
+        "2: Gemüse-Lasagne mit mariniertem Blattsalat"
+      ],
       "menu_source": "https://truckfouryou.at/schmids-speisen-getraenke/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
+      "mode": "daily",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Schwarze Kuchl",

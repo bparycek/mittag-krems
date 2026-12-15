@@ -1,27 +1,19 @@
 {
-  "generated_at": "11.12.2026 14:19 Europe/Vienna",
-  "date": "2026-12-11",
+  "generated_at": "15.12.2026 09:40 Europe/Vienna",
+  "date": "2026-12-15",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
-      "menus": {
-        "2026-12-11": [
-          "Fischstäbchen mit Erdäpfelsalat (ACD)",
-          "Reisauflauf mit Kompott (A,C,C)"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Fischstäbchen mit Erdäpfelsalat (ACD)",
-        "Reisauflauf mit Kompott (A,C,C)"
-      ],
-      "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW50-1-724x1024.jpg",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.fleischer-ellinger.at/menue/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Genuss.Spiel Mariandl",
@@ -54,17 +46,17 @@
       "url": "https://www.evinaturkost.eu/",
       "hint": "HTML",
       "menus": {
-        "2026-12-11": [
-          "1 – Kaspressknödel auf Senfkraut",
-          "2 – Rote-Linsen Dal mit Gemüse und Reis VN/GF"
+        "2026-12-15": [
+          "1- Erdäpfel-Kürbisgratin GF",
+          "2 - Krautfleckerl mit Knofidip VN"
         ]
       },
       "price": "",
       "today_menu": [
-        "1 – Kaspressknödel auf Senfkraut",
-        "2 – Rote-Linsen Dal mit Gemüse und Reis VN/GF"
+        "1- Erdäpfel-Kürbisgratin GF",
+        "2 - Krautfleckerl mit Knofidip VN"
       ],
-      "menu_source": "https://www.evinaturkost.eu/",
+      "menu_source": "https://www.evinaturkost.eu/wp-content/uploads/2026/12/Menueplan-10.jpg",
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
@@ -75,17 +67,17 @@
       "url": "https://www.hoppala.co.at/menueplan/",
       "hint": "Menüplan",
       "menus": {
-        "2026-12-11": [
-          "Im Ganzen geschmorter Zwiebelbraten",
-          "mit Waldviertler Knödel und grünem Salat"
+        "2026-12-15": [
+          "Gebackenes Hühnerfilet in Sesampanade",
+          "mit Butterreis und Kartoffelsalat"
         ]
       },
       "price": "",
       "today_menu": [
-        "Im Ganzen geschmorter Zwiebelbraten",
-        "mit Waldviertler Knödel und grünem Salat"
+        "Gebackenes Hühnerfilet in Sesampanade",
+        "mit Butterreis und Kartoffelsalat"
       ],
-      "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw50.jpg",
+      "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw51.jpg",
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
@@ -95,70 +87,48 @@
       "name": "Markt.Spiel",
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
-      "menus": {
-        "2026-12-11": [
-          "Französische Zwiebelsuppe",
-          "Gebackener Fisch",
-          "mit Erdäpfel-Mayonnaise Salat",
-          "Spinatknödel",
-          "mit brauner Butter und Bergkäse",
-          "Esterhazyschnitte"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Französische Zwiebelsuppe",
-        "Gebackener Fisch",
-        "mit Erdäpfel-Mayonnaise Salat",
-        "Spinatknödel",
-        "mit brauner Butter und Bergkäse",
-        "Esterhazyschnitte"
-      ],
-      "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW50_2.pdf",
-      "mode": "weekly_fallback",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.markt-spiel.at/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Poldi Fitzka",
       "url": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
       "hint": "Wochenkarte",
-      "menus": {
-        "2026-12-11": [
-          "1. Rostbraten vom Zanderfilet, Schnittlaucherdäpfel",
-          "2. Gnocchi, Kürbissauce, Parmesan, grüner Salat"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "1. Rostbraten vom Zanderfilet, Schnittlaucherdäpfel",
-        "2. Gnocchi, Kürbissauce, Parmesan, grüner Salat"
-      ],
+      "today_menu": [],
       "menu_source": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
-      "mode": "weekly_fallback",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Salzstadl",
       "url": "https://salzstadl.at/speisen/",
       "hint": "Zum Wochenmenü",
       "menus": {
-        "2026-12-11": [
-          "11. Dezember 2026",
-          "Chili con carne mit Schwarzbrot",
-          "Nougatknödel auf Fruchtsauce"
+        "2026-12-15": [
+          "15. Dezember 2026",
+          "Kürbis-Ingwer-Suppe",
+          "Geselchte Maisen auf Kohlrabi-Erbsen-Rahm oder",
+          "Kaspressknödel auf Kraut"
         ]
       },
       "price": "",
       "today_menu": [
-        "11. Dezember 2026",
-        "Chili con carne mit Schwarzbrot",
-        "Nougatknödel auf Fruchtsauce"
+        "15. Dezember 2026",
+        "Kürbis-Ingwer-Suppe",
+        "Geselchte Maisen auf Kohlrabi-Erbsen-Rahm oder",
+        "Kaspressknödel auf Kraut"
       ],
-      "menu_source": "https://salzstadl.at/wp-content/uploads/menuplan_kw50.pdf",
+      "menu_source": "https://salzstadl.at/wp-content/uploads/menuplan_kw51.pdf",
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
@@ -168,37 +138,35 @@
       "name": "Schmids",
       "url": "https://truckfouryou.at/schmids-speisen-getraenke/",
       "hint": "Pop-up",
-      "menus": {},
+      "menus": {
+        "2026-12-15": [
+          "1: Handgewickelte Berner Würstel mit Pommes",
+          "2: Gemüse-Lasagne mit mariniertem Blattsalat 7"
+        ]
+      },
       "price": "",
-      "today_menu": [],
-      "menu_source": "https://truckfouryou.at/schmids-speisen-getraenke/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
+      "today_menu": [
+        "1: Handgewickelte Berner Würstel mit Pommes",
+        "2: Gemüse-Lasagne mit mariniertem Blattsalat 7"
+      ],
+      "menu_source": "https://truckfouryou.at/wp-content/uploads/2026/11/Bowls.png",
+      "mode": "daily",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Schwarze Kuchl",
       "url": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
       "hint": "PDF",
-      "menus": {
-        "2026-12-11": [
-          "Zucchinicremesuppe",
-          "Gebackenes Zanderfilet",
-          "Sc. Tartare / Erdäpfelsalat"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Zucchinicremesuppe",
-        "Gebackenes Zanderfilet",
-        "Sc. Tartare / Erdäpfelsalat"
-      ],
-      "menu_source": "https://www.schwarze-kuchl.at/wochenmenue/Wochenmen%C3%BCplan.pdf",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
     },
     {
       "name": "Wellenspiel Donau",
@@ -218,7 +186,7 @@
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-11": [
+        "2026-12-15": [
           "Erdäpfel-Majoransuppe",
           "Gebackene Champignons",
           "Asiatisches Wokgemüse",
@@ -251,7 +219,7 @@
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-11": [
+        "2026-12-15": [
           "Graved Lachs",
           "Geschmorte Hokkaidocremesuppe",
           "Gebackener Weihnachtskarpfen",
@@ -293,23 +261,23 @@
       "url": "https://www.haileys.at/mittagsmenu/",
       "hint": "PDF",
       "menus": {
-        "2026-12-11": [
-          "Feine Fisolencremesuppe",
-          "Knusprig gebackenes Alaska-Seelachsfilet",
-          "mit Petersilienkartoffeln",
-          "Würziges Chili con Carne",
-          "mit frischem Gebäck"
+        "2026-12-15": [
+          "Klare Rindsuppe mit Schöberl",
+          "Asiatische Reispfanne",
+          "mit Rindfleisch, Hühnerfleisch und knackigem Gemüse",
+          "Herzhaftes Tiroler Gröstl",
+          "mit Spiegelei"
         ]
       },
       "price": "",
       "today_menu": [
-        "Feine Fisolencremesuppe",
-        "Knusprig gebackenes Alaska-Seelachsfilet",
-        "mit Petersilienkartoffeln",
-        "Würziges Chili con Carne",
-        "mit frischem Gebäck"
+        "Klare Rindsuppe mit Schöberl",
+        "Asiatische Reispfanne",
+        "mit Rindfleisch, Hühnerfleisch und knackigem Gemüse",
+        "Herzhaftes Tiroler Gröstl",
+        "mit Spiegelei"
       ],
-      "menu_source": "https://www.haileys.at/wp-content/uploads/2026/12/achmet-d249b15c1631c05d30cd.pdf",
+      "menu_source": "https://www.haileys.at/wp-content/uploads/2026/12/achmet-5a67f6e4b4677e059484.pdf",
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
@@ -320,19 +288,19 @@
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-11": [
-          "Frittatensuppe",
-          "Gebackenes Fischfilet mit Erdäpfelsalat",
-          "Rahmfisolen mit Erdäpfelschmarr´n"
+        "2026-12-15": [
+          "Knoblauchrahmsuppe",
+          "Wiener Schnitzel vom Schwein mit Erdäpfelsalat",
+          "Chili con Tofu mit Brot"
         ]
       },
       "price": "",
       "today_menu": [
-        "Frittatensuppe",
-        "Gebackenes Fischfilet mit Erdäpfelsalat",
-        "Rahmfisolen mit Erdäpfelschmarr´n"
+        "Knoblauchrahmsuppe",
+        "Wiener Schnitzel vom Schwein mit Erdäpfelsalat",
+        "Chili con Tofu mit Brot"
       ],
-      "menu_source": "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/Wochenkarte/061226_A4.pdf",
+      "menu_source": "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/Wochenkarte/141226_A4.pdf",
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",

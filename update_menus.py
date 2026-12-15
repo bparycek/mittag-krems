@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Mittagsmenues Krems - Version 5.10
+"""Mittagsmenues Krems - Version 5.11
+
+Neu in 5.11:
+- Schmids: Balken-Parser auch auf Element-Screenshots (Originalbild wurde nicht geladen).
+- 2Stein: Mittagsmenue-Tabelle wird im Browser gelesen (Tagessuppe, Tagesteller 1-3).
+- Mensa: Datum aus dem aktiven Tages-Reiter (z.B. "Di 15.12.") wird geprueft.
+
+Version 5.10:
 
 Neu in 5.10: Schmids-Wochenkarte (mit Original-JPEG getestet). Die schwarzen
 Tagesbalken werden per Pixelanalyse gefunden, einzeln invertiert gelesen und die
@@ -184,8 +191,8 @@ def schmids_card(data):
         im = Image.open(io.BytesIO(data)).convert('L')
     except Exception:
         return {}
-    if im.width < 900:
-        sc = 1200 / im.width
+    if im.width < 900 or im.width > 1400:  # auf ~1150 px normieren (Screenshots sind 2x)
+        sc = 1150 / im.width
         im = im.resize((int(im.width * sc), int(im.height * sc)))
     a = np.array(im)
     H, W = a.shape
@@ -716,14 +723,31 @@ def browser_sources(name, url):
                                     if TODAY in card:
                                         results.append((page.url + '#mittagsteller-card',
                                                         json.dumps(card[TODAY], ensure_ascii=False)))
-                            # 2) Screenshot des Elements
-                            t = ocr_with_inverted_headers(el.screenshot(timeout=10000))
+                            # 2) Screenshot des Elements -> gleicher Balken-Parser
+                            shot = el.screenshot(timeout=10000)
+                            card = schmids_card(shot)
+                            if TODAY in card:
+                                results.append((page.url + '#mittagsteller-card',
+                                                json.dumps(card[TODAY], ensure_ascii=False)))
+                                break
+                            t = ocr_with_inverted_headers(shot)
                             if 'mittagst' in t.lower():
                                 results.append((page.url + '#mittagsteller-popup-shot%d' % len(results), t))
                         except Exception:
                             continue
-                    if len(results) >= 4:
+                    if any(u.endswith('#mittagsteller-card') for u, _ in results) or len(results) >= 4:
                         break
+            elif name == '2Stein':
+                try:
+                    page.get_by_text('Tagesteller', exact=False).first.wait_for(timeout=12000)
+                except Exception:
+                    pass
+                rows = page.evaluate("""() => Array.from(document.querySelectorAll('tr')).map(
+                    tr => Array.from(tr.querySelectorAll('td,th')).map(c => c.innerText.trim()))""")
+                lines = ['\t'.join(r) for r in rows if r and re.match(r'^Tages(suppe|teller)', r[0] or '')] \
+                    if False else ['\t'.join(r) for r in rows if r]
+                LOG.info('2Stein Tabelle: %s', ' | '.join(lines)[:300])
+                results.append((page.url + '#tabelle', '\n'.join(lines)))
             else:
                 try:
                     page.get_by_text('Aktueller Speiseplan', exact=False).first.wait_for(timeout=10000)
@@ -818,13 +842,45 @@ def mensa_menu(url, text):
             parts.append(line)
     flush()
     out = [k + ': ' + v for k, v in menus.items()]
-    return (out, 'daily_undated') if out else None
+    if not out:
+        return None
+    head = section[:400]
+    tag = '%02d.%02d.' % (TODAY.day, TODAY.month)
+    first_tab = re.search(r'\b(Mo|Di|Mi|Do|Fr)\s+(\d{2}\.\d{2}\.)', head)
+    if first_tab and first_tab[2] != tag:
+        LOG.info('Mensa: erster Reiter %s ist nicht heute -> verworfen', first_tab[2])
+        return None
+    return (out, 'daily' if first_tab else 'daily_undated')
 
 
 # ---------------------------------------------------------------- Auswahl
+def zweistein_menu(url, text):
+    """Zeilen 'Tagessuppe<TAB>Zucchinicremesuppe<TAB><TAB>3,50 €' bzw. 'Tagesteller 1 ...'.
+    Die Tabelle zeigt immer das aktuelle Angebot (ohne Datum)."""
+    if not url.endswith('#tabelle') or TODAY.weekday() > 4:
+        return None
+    out = []
+    for row in text.splitlines():
+        cells = [clean(c) for c in row.split('\t')]
+        if not cells or not re.match(r'^Tages(suppe|teller)', cells[0]):
+            continue
+        dish = cells[1] if len(cells) > 1 else ''
+        dish = clean(re.sub(r'\s*·\s*', ', ', dish))
+        if not dish:
+            continue
+        label = re.sub(r'Tagesteller\s*', '', cells[0]) if cells[0].startswith('Tagesteller') else 'Suppe'
+        tag = ' (vegetarisch)' if len(cells) > 2 and 'vegetarisch' in cells[2].lower() else ''
+        out.append(label + ': ' + dish + tag)
+    return (out, 'daily_undated') if len(out) >= 2 else None
+
+
 def choose(name, sources):
     if name == '2Stein':
-        return [], None, None, 'Nur telefonische Tagesangebote gefunden'
+        for url, text in sources:
+            r = zweistein_menu(url, text)
+            if r:
+                return r[0], url.split('#')[0], r[1], ''
+        return [], None, None, 'Mittagsmenue-Tabelle nicht gefunden'
     for url, text in sources:
         path = urlparse(url).path.lower()
         result = None
@@ -845,7 +901,7 @@ def choose(name, sources):
             dishes = result[0] if result[1] == 'weekly_selection' or name in ('Ellinger', 'Poldi Fitzka', 'Schwarze Kuchl') \
                 else clean_dishes(name, result[0])
             if dishes:
-                return dishes, url, result[1], ''
+                return dishes, url.split('#')[0], result[1], ''
     if name in ('Brauhof', 'Wohnzimmer', 'Schwarze Kuchl', 'Schmids', 'Mensa Campus Krems'):
         return [], None, None, 'Keine aktuelle, eindeutig zugeordnete Menuequelle'
     candidates = []
@@ -883,7 +939,7 @@ def main():
     for item in items:
         name = item['name']
         sources = fetch_sources(item['url'], item.get('hint', ''))
-        if name in ('Schmids', 'Mensa Campus Krems'):
+        if name in ('Schmids', 'Mensa Campus Krems', '2Stein'):
             sources = browser_sources(name, item['url']) + sources
         LOG.info('%s: %s Quellen gefunden; PDFs/Bilder: %s', name, len(sources),
                  ', '.join(unquote(u).rsplit('/', 1)[-1] for u, _ in sources

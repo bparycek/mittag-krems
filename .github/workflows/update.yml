@@ -38,6 +38,7 @@ jobs:
           python patch_schmids_v5_12.py
           python run_all.py
           python keep_previous.py "$RUNNER_TEMP/menus_prev.json"
+          python ruhetage.py
 
       - name: Save menus
         run: |

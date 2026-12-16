@@ -1,5 +1,5 @@
 {
-  "generated_at": "16.12.2026 10:32 Europe/Vienna",
+  "generated_at": "16.12.2026 10:57 Europe/Vienna",
   "date": "2026-12-16",
   "restaurants": [
     {
@@ -42,7 +42,7 @@
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "note": "Aus Abruf von 16.12.2026 10:32 Europe/Vienna uebernommen (Quelle diesmal nicht erreichbar)"
     },
     {
       "name": "2Stein",
@@ -172,7 +172,7 @@
       "mode": "closed",
       "status": "closed",
       "freshness": "opening_hours",
-      "note": "Laut Oeffnungszeiten Ruhetag"
+      "note": "Aus Abruf von 16.12.2026 10:32 Europe/Vienna uebernommen (Quelle diesmal nicht erreichbar)"
     },
     {
       "name": "Schmids",
@@ -237,7 +237,7 @@
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "note": "Aus Abruf von 16.12.2026 10:32 Europe/Vienna uebernommen (Quelle diesmal nicht erreichbar)"
     },
     {
       "name": "Wohnzimmer",

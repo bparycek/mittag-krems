@@ -1,42 +1,34 @@
 {
-  "generated_at": "17.12.2026 10:54 Europe/Vienna",
-  "date": "2026-12-17",
+  "generated_at": "18.12.2026 10:54 Europe/Vienna",
+  "date": "2026-12-18",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
-      "menus": {
-        "2026-12-17": [
-          "Tagessuppe",
-          "Augsburger mit Cremespinat und Rösti nm"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Tagessuppe",
-        "Augsburger mit Cremespinat und Rösti nm"
-      ],
-      "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW51-724x1024.jpg",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.fleischer-ellinger.at/menue/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Genuss.Spiel Mariandl",
       "url": "https://genussspiel.at/",
       "hint": "PDF, wechselnde Adresse",
       "menus": {
-        "2026-12-17": [
-          "Gefüllter Paprika mit Faschiertem und Reis auf Tomatensauce",
-          "Käse Spätzle mit Blattsalat"
+        "2026-12-18": [
+          "Rotbarsch-Filet mit Dillrahmgurken und Salzkartoffeln",
+          "Gnocchi in Kürbissauce mit Kräutern"
         ]
       },
       "price": "",
       "today_menu": [
-        "Gefüllter Paprika mit Faschiertem und Reis auf Tomatensauce",
-        "Käse Spätzle mit Blattsalat"
+        "Rotbarsch-Filet mit Dillrahmgurken und Salzkartoffeln",
+        "Gnocchi in Kürbissauce mit Kräutern"
       ],
       "menu_source": "https://genussspiel.at/wochenkarte/",
       "mode": "daily",
@@ -49,19 +41,19 @@
       "url": "https://harrytogo.at/2stein/mittagsmenue/",
       "hint": "HTML",
       "menus": {
-        "2026-12-17": [
-          "Suppe: Apfel-Sellerie-Suppe",
-          "1: Kalbsbutterschnitzel mit Erdäpfelpüree und Röstzwiebel",
-          "2: Käsespätzle mit Blattsalat (vegetarisch)",
-          "3: TERIYAKI SALMON BOWL"
+        "2026-12-18": [
+          "Suppe: Brokkolicremesuppe",
+          "1: Asia-Nudel-Wok mit Pute, buntem Gemüse und knackigen Sprossen",
+          "2: Mediterraner Veggie-Burger mit würzigem Gemüselaibchen und feiner Pesto-Mayonnaise, dazu knusprige Pommes frites (vegetarisch)",
+          "3: SPRING ROLL BOWL"
         ]
       },
       "price": "",
       "today_menu": [
-        "Suppe: Apfel-Sellerie-Suppe",
-        "1: Kalbsbutterschnitzel mit Erdäpfelpüree und Röstzwiebel",
-        "2: Käsespätzle mit Blattsalat (vegetarisch)",
-        "3: TERIYAKI SALMON BOWL"
+        "Suppe: Brokkolicremesuppe",
+        "1: Asia-Nudel-Wok mit Pute, buntem Gemüse und knackigen Sprossen",
+        "2: Mediterraner Veggie-Burger mit würzigem Gemüselaibchen und feiner Pesto-Mayonnaise, dazu knusprige Pommes frites (vegetarisch)",
+        "3: SPRING ROLL BOWL"
       ],
       "menu_source": "https://harrytogo.at/2stein/mittagsmenue/",
       "mode": "daily_undated",
@@ -74,13 +66,15 @@
       "url": "https://www.evinaturkost.eu/",
       "hint": "HTML",
       "menus": {
-        "2026-12-17": [
-          "1: Palak Moong Dal: Spinatcurry mit Mungbohnen, Basmati und Raita"
+        "2026-12-18": [
+          "1: Erdäpfel-Gemüsestrudel mit Kräuterdip VN/WF",
+          "2: Rote-Rüben Risotto mit Kren-Rahm GF"
         ]
       },
       "price": "",
       "today_menu": [
-        "1: Palak Moong Dal: Spinatcurry mit Mungbohnen, Basmati und Raita"
+        "1: Erdäpfel-Gemüsestrudel mit Kräuterdip VN/WF",
+        "2: Rote-Rüben Risotto mit Kren-Rahm GF"
       ],
       "menu_source": "https://www.evinaturkost.eu/",
       "mode": "daily",
@@ -93,13 +87,13 @@
       "url": "https://www.hoppala.co.at/menueplan/",
       "hint": "Menüplan",
       "menus": {
-        "2026-12-17": [
-          "Kotelette vom Grill mit hausgemachtem Letschogemüse und Pommes frites"
+        "2026-12-18": [
+          "Ofenfrischer Schweinsbraten mit Waldviertler Knödel und Krautsalat"
         ]
       },
       "price": "",
       "today_menu": [
-        "Kotelette vom Grill mit hausgemachtem Letschogemüse und Pommes frites"
+        "Ofenfrischer Schweinsbraten mit Waldviertler Knödel und Krautsalat"
       ],
       "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw51.jpg",
       "mode": "weekly_fallback",
@@ -112,19 +106,21 @@
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
       "menus": {
-        "2026-12-17": [
-          "Gemüse Cremesuppe",
-          "Asiatischer Schweinebauch mit Reis",
-          "Eiernockerl mit Salat",
-          "Pariserrolle von der Konditorei Raimitz"
+        "2026-12-18": [
+          "Paradeiser Cremesuppe",
+          "Fischpfanne mit Gemüse",
+          "Kokosmilch und Wedges",
+          "Pilz-Omelette mit Käse und Salat",
+          "Esterhazyschnitte von der Konditorei Raimitz"
         ]
       },
       "price": "",
       "today_menu": [
-        "Gemüse Cremesuppe",
-        "Asiatischer Schweinebauch mit Reis",
-        "Eiernockerl mit Salat",
-        "Pariserrolle von der Konditorei Raimitz"
+        "Paradeiser Cremesuppe",
+        "Fischpfanne mit Gemüse",
+        "Kokosmilch und Wedges",
+        "Pilz-Omelette mit Käse und Salat",
+        "Esterhazyschnitte von der Konditorei Raimitz"
       ],
       "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW50-2.pdf",
       "mode": "weekly_fallback",
@@ -137,16 +133,16 @@
       "url": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-17": [
-          "1: Faschierte Laibchen, Petersilerdäpfel, Senfsaftl",
-          "2: Powidltascherl, Mohnmantel, Vanillesauce",
+        "2026-12-18": [
+          "1: Lachsforellenfilet in Weißweinsauce, Butternudeln, Gemüsebouquet",
+          "2: Brokkoli-Erbsen-Quiche, Minzjoghurt, Blattsalat",
           "Wochengericht: Schweinsfilet, Pfeffersauce, Kroketten, Grillgemüse"
         ]
       },
       "price": "",
       "today_menu": [
-        "1: Faschierte Laibchen, Petersilerdäpfel, Senfsaftl",
-        "2: Powidltascherl, Mohnmantel, Vanillesauce",
+        "1: Lachsforellenfilet in Weißweinsauce, Butternudeln, Gemüsebouquet",
+        "2: Brokkoli-Erbsen-Quiche, Minzjoghurt, Blattsalat",
         "Wochengericht: Schweinsfilet, Pfeffersauce, Kroketten, Grillgemüse"
       ],
       "menu_source": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
@@ -160,17 +156,15 @@
       "url": "https://salzstadl.at/speisen/",
       "hint": "Zum Wochenmenü",
       "menus": {
-        "2026-12-17": [
-          "Grünkohlsuppe",
-          "Berner Würstel mit Pommes und Zwiebelsenf",
-          "Schwammerlsauce mit Serviettenknödel"
+        "2026-12-18": [
+          "Zander gebacken mit Petersilkartoffeln und Sauce Tartar",
+          "Grießflammerie im Glas mit Pfirsichmus"
         ]
       },
       "price": "",
       "today_menu": [
-        "Grünkohlsuppe",
-        "Berner Würstel mit Pommes und Zwiebelsenf",
-        "Schwammerlsauce mit Serviettenknödel"
+        "Zander gebacken mit Petersilkartoffeln und Sauce Tartar",
+        "Grießflammerie im Glas mit Pfirsichmus"
       ],
       "menu_source": "https://salzstadl.at/wp-content/uploads/menuplan_kw51.pdf",
       "mode": "weekly_fallback",
@@ -183,15 +177,15 @@
       "url": "https://truckfouryou.at/schmids-speisen-getraenke/",
       "hint": "Pop-up",
       "menus": {
-        "2026-12-17": [
-          "1: Überbackenes Hühnerfilet mit Tomaten Mozzarella und Reis",
-          "2: Knuspriger Teriyaki-Blumenkohl auf Jasminreis mit Sesam und Frühlingszwiebeln"
+        "2026-12-18": [
+          "1: Geröstete gemischte Knödel mit Ei und mariniertem Blattsalat",
+          "2: Spaghetti Aglio e Olio mit Chili und Parmesan"
         ]
       },
       "price": "",
       "today_menu": [
-        "1: Überbackenes Hühnerfilet mit Tomaten Mozzarella und Reis",
-        "2: Knuspriger Teriyaki-Blumenkohl auf Jasminreis mit Sesam und Frühlingszwiebeln"
+        "1: Geröstete gemischte Knödel mit Ei und mariniertem Blattsalat",
+        "2: Spaghetti Aglio e Olio mit Chili und Parmesan"
       ],
       "menu_source": "https://truckfouryou.at/schmids-speisen-getraenke/",
       "mode": "daily",
@@ -204,15 +198,15 @@
       "url": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
       "hint": "PDF",
       "menus": {
-        "2026-12-17": [
-          "Klare Rindsuppe Knoblauchbrot",
-          "Lasagne Bolognese, Paradeissauce (Menü € 13,80)"
+        "2026-12-18": [
+          "Klare Rindsuppe Kräuternockerl",
+          "Ofenfrischer Schweinsbraten, Wald4tlerknödel (Menü € 13,80)"
         ]
       },
       "price": "",
       "today_menu": [
-        "Klare Rindsuppe Knoblauchbrot",
-        "Lasagne Bolognese, Paradeissauce (Menü € 13,80)"
+        "Klare Rindsuppe Kräuternockerl",
+        "Ofenfrischer Schweinsbraten, Wald4tlerknödel (Menü € 13,80)"
       ],
       "menu_source": "https://www.schwarze-kuchl.at/wochenmenue/Wochenmen%C3%BCplan.pdf",
       "mode": "daily",
@@ -225,17 +219,17 @@
       "url": "https://www.wellenspiel.at/",
       "hint": "Tagesteller",
       "menus": {
-        "2026-12-17": [
-          "Tomatencremesuppe",
-          "Schweinebraten vom Bauch mit Serviettenknödel und Zwiebelsauce",
-          "Warmer Bauernsalat mit Kartoffel und Schafkäse"
+        "2026-12-18": [
+          "Bohnensuppe",
+          "Spaghetti Frutti di Mare in pikanter Tomaten Kräutersauce",
+          "Linsenragout mit Kohlsprossen und Karotten"
         ]
       },
       "price": "",
       "today_menu": [
-        "Tomatencremesuppe",
-        "Schweinebraten vom Bauch mit Serviettenknödel und Zwiebelsauce",
-        "Warmer Bauernsalat mit Kartoffel und Schafkäse"
+        "Bohnensuppe",
+        "Spaghetti Frutti di Mare in pikanter Tomaten Kräutersauce",
+        "Linsenragout mit Kohlsprossen und Karotten"
       ],
       "menu_source": "https://www.wellenspiel.at/tagesteller/",
       "mode": "daily",
@@ -247,78 +241,42 @@
       "name": "Wohnzimmer",
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
-      "menus": {
-        "2026-12-17": [
-          "Erdäpfel-Majoransuppe",
-          "Gebackene Champignons",
-          "Asiatisches Wokgemüse",
-          "Grillkotelett",
-          "Überbackene Schinkenfleckerl",
-          "Ofenerdäpfel rustikal",
-          "Spaghetti Bolognese",
-          "Schinken-Käse-Toast"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Erdäpfel-Majoransuppe",
-        "Gebackene Champignons",
-        "Asiatisches Wokgemüse",
-        "Grillkotelett",
-        "Überbackene Schinkenfleckerl",
-        "Ofenerdäpfel rustikal",
-        "Spaghetti Bolognese",
-        "Schinken-Käse-Toast"
-      ],
-      "menu_source": "https://www.wohnzimmer-krems.at/fileadmin/user_upload/wohnzimmer/Wochenkarten_2026/Wochenkarte_Web_11.12.2026.pdf",
-      "mode": "weekly_selection",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Wochenangebot, kein exklusives Tagesmenue"
+      "today_menu": [],
+      "menu_source": "https://www.wohnzimmer-krems.at/speisekarte",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
     },
     {
       "name": "Brauhof",
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
-      "menus": {
-        "2026-12-17": [
-          "Graved Lachs",
-          "Geschmorte Hokkaidocremesuppe",
-          "Gebackener Weihnachtskarpfen",
-          "Alt Wiener Krautfleckerl",
-          "Geschmorte Hirschkeule",
-          "Nougatknödel"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Graved Lachs",
-        "Geschmorte Hokkaidocremesuppe",
-        "Gebackener Weihnachtskarpfen",
-        "Alt Wiener Krautfleckerl",
-        "Geschmorte Hirschkeule",
-        "Nougatknödel"
-      ],
-      "menu_source": "https://www.hofbraeu-am-steinertor.at/sites/www.hofbraeu-am-steinertor.at/files/2026-12/Wochenkarte%20HB%2004.12.2026_Web.pdf",
-      "mode": "weekly_selection",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Wochenangebot, kein exklusives Tagesmenue"
+      "today_menu": [],
+      "menu_source": "https://www.hofbraeu-am-steinertor.at/speisekarte",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
     },
     {
       "name": "Mensa Campus Krems",
       "url": "https://www.mensen.at/standort/mensa-campus-krems/",
       "hint": "Standort prüfen",
       "menus": {
-        "2026-12-17": [
-          "Herzhaft: Linsen mit Speck, Serviettenknödel (€ 7,70)",
-          "Veggie | Vegan: Gemüse Lasagne, Tomatensauce (€ 6,70)"
+        "2026-12-18": [
+          "Herzhaft: Seelachsfilet im Backteig, Kartoffeln Sauce Tartare (€ 7,70)",
+          "Veggie | Vegan: Rauchiger Bohneneintopf, ein Gebäck (€ 6,70)"
         ]
       },
       "price": "",
       "today_menu": [
-        "Herzhaft: Linsen mit Speck, Serviettenknödel (€ 7,70)",
-        "Veggie | Vegan: Gemüse Lasagne, Tomatensauce (€ 6,70)"
+        "Herzhaft: Seelachsfilet im Backteig, Kartoffeln Sauce Tartare (€ 7,70)",
+        "Veggie | Vegan: Rauchiger Bohneneintopf, ein Gebäck (€ 6,70)"
       ],
       "menu_source": "https://www.mensen.at/standort/mensa-campus-krems/",
       "mode": "daily_undated",
@@ -331,21 +289,23 @@
       "url": "https://www.haileys.at/mittagsmenu/",
       "hint": "PDF",
       "menus": {
-        "2026-12-17": [
-          "Herzhafte Eintopfsuppe",
-          "Goldbraun gebackene Cordon-bleu-Variation",
-          "vom Huhn und Schwein mit Petersilienkartoffeln und Reis",
-          "Süße Überraschung",
-          "aus Hailey’s Backstube"
+        "2026-12-18": [
+          "Würzige Linsensuppe",
+          "Kremser Zwiebelfleisch vom Schwein",
+          "in kräftiger Zwiebel-senf-Sauce mit Röstzwiebeln und Serviettenknödeln",
+          "Pasta mit hausgemachtem Vogelsalatpesto",
+          "getrockneten Tomaten und gehobeltem Parmesan",
+          "Täglich frisches und abwechslungsreiches Salatbuffet."
         ]
       },
       "price": "",
       "today_menu": [
-        "Herzhafte Eintopfsuppe",
-        "Goldbraun gebackene Cordon-bleu-Variation",
-        "vom Huhn und Schwein mit Petersilienkartoffeln und Reis",
-        "Süße Überraschung",
-        "aus Hailey’s Backstube"
+        "Würzige Linsensuppe",
+        "Kremser Zwiebelfleisch vom Schwein",
+        "in kräftiger Zwiebel-senf-Sauce mit Röstzwiebeln und Serviettenknödeln",
+        "Pasta mit hausgemachtem Vogelsalatpesto",
+        "getrockneten Tomaten und gehobeltem Parmesan",
+        "Täglich frisches und abwechslungsreiches Salatbuffet."
       ],
       "menu_source": "https://www.haileys.at/wp-content/uploads/2026/12/achmet-5a67f6e4b4677e059484.pdf",
       "mode": "daily",
@@ -358,17 +318,17 @@
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-17": [
-          "Karottencremesuppe",
-          "Zwiebelfleisch mit Hörnchen",
-          "Schwammerlsauce mit Serviettenknödel"
+        "2026-12-18": [
+          "Hühnersuppe",
+          "Gebackenes Fischfilet mit Erdäpfelsalat",
+          "Krautfleckerl mit Blattsalat"
         ]
       },
       "price": "",
       "today_menu": [
-        "Karottencremesuppe",
-        "Zwiebelfleisch mit Hörnchen",
-        "Schwammerlsauce mit Serviettenknödel"
+        "Hühnersuppe",
+        "Gebackenes Fischfilet mit Erdäpfelsalat",
+        "Krautfleckerl mit Blattsalat"
       ],
       "menu_source": "https://www.mirador-krems.at/userdata/8135/uploads/Speisekarten/Wochenkarte/141226_A4.pdf",
       "mode": "weekly_fallback",

@@ -159,14 +159,20 @@
       "name": "Salzstadl",
       "url": "https://salzstadl.at/speisen/",
       "hint": "Zum Wochenmenü",
-      "menus": {},
+      "menus": {
+        "2026-12-23": [
+          "Ruhetag - heute geschlossen"
+        ]
+      },
       "price": "",
-      "today_menu": [],
+      "today_menu": [
+        "Ruhetag - heute geschlossen"
+      ],
       "menu_source": "https://salzstadl.at/speisen/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "mode": "closed",
+      "status": "closed",
+      "freshness": "opening_hours",
+      "note": "Laut Oeffnungszeiten Ruhetag"
     },
     {
       "name": "Schmids",

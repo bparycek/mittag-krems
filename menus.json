@@ -1,21 +1,21 @@
 {
-  "generated_at": "22.12.2026 10:55 Europe/Vienna",
-  "date": "2026-12-22",
+  "generated_at": "23.12.2026 10:55 Europe/Vienna",
+  "date": "2026-12-23",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
       "menus": {
-        "2026-12-22": [
+        "2026-12-23": [
           "Tagessuppe",
-          "Piccata Milanese vom Huhn mit Spaghetti"
+          "Wiener Schnitzel vom Schwein mit Erdäpfelsalat"
         ]
       },
       "price": "",
       "today_menu": [
         "Tagessuppe",
-        "Piccata Milanese vom Huhn mit Spaghetti"
+        "Wiener Schnitzel vom Schwein mit Erdäpfelsalat"
       ],
       "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW52-724x1024.jpg",
       "mode": "daily",
@@ -28,15 +28,17 @@
       "url": "https://genussspiel.at/",
       "hint": "PDF, wechselnde Adresse",
       "menus": {
-        "2026-12-22": [
-          "Schweine Steak mit Wedges und Brokkoli",
-          "Karfiol-Strudel auf Kräuterrahm-Sauce"
+        "2026-12-23": [
+          "Backhendl von der ausgelösten Oberkeule mit Erdäpfel-Vogerl-Salat",
+          "Geröstete Spinatknödel mit Ei und Blattsalat",
+          "Das Limore & Genuss.Spiel Team wünscht Ihnen allen Frohe Weihnachten und erholsame Feiertage!"
         ]
       },
       "price": "",
       "today_menu": [
-        "Schweine Steak mit Wedges und Brokkoli",
-        "Karfiol-Strudel auf Kräuterrahm-Sauce"
+        "Backhendl von der ausgelösten Oberkeule mit Erdäpfel-Vogerl-Salat",
+        "Geröstete Spinatknödel mit Ei und Blattsalat",
+        "Das Limore & Genuss.Spiel Team wünscht Ihnen allen Frohe Weihnachten und erholsame Feiertage!"
       ],
       "menu_source": "https://genussspiel.at/wochenkarte/",
       "mode": "daily",
@@ -49,19 +51,19 @@
       "url": "https://harrytogo.at/2stein/mittagsmenue/",
       "hint": "HTML",
       "menus": {
-        "2026-12-22": [
-          "Suppe: Zucchinicremesuppe",
-          "1: Spanferkelbraten mit Knödel und Speckkraut",
-          "2: Kürbis-Schupfnudeln mit Kürbiskernen, Kernöl und Feta (vegetarisch)",
-          "3: SALMON BOWL"
+        "2026-12-23": [
+          "Suppe: Kürbiscremesuppe",
+          "1: Rindsragout mit Serviettenknödel",
+          "2: Gebackenes Gemüse mit Erdäpfelsalat und Sauce Tartare (vegetarisch)",
+          "3: CRUNCHY TOFU BOWL"
         ]
       },
       "price": "",
       "today_menu": [
-        "Suppe: Zucchinicremesuppe",
-        "1: Spanferkelbraten mit Knödel und Speckkraut",
-        "2: Kürbis-Schupfnudeln mit Kürbiskernen, Kernöl und Feta (vegetarisch)",
-        "3: SALMON BOWL"
+        "Suppe: Kürbiscremesuppe",
+        "1: Rindsragout mit Serviettenknödel",
+        "2: Gebackenes Gemüse mit Erdäpfelsalat und Sauce Tartare (vegetarisch)",
+        "3: CRUNCHY TOFU BOWL"
       ],
       "menu_source": "https://harrytogo.at/2stein/mittagsmenue/",
       "mode": "daily_undated",
@@ -74,17 +76,15 @@
       "url": "https://www.evinaturkost.eu/",
       "hint": "HTML",
       "menus": {
-        "2026-12-22": [
-          "1: Kürbislasagne",
-          "2: Gefüllte Erdäpfelschnitte mit Dip (VN)/GF"
+        "2026-12-23": [
+          "1: Fisolentopf mit Knödeln/Wedges (VN/GF)"
         ]
       },
       "price": "",
       "today_menu": [
-        "1: Kürbislasagne",
-        "2: Gefüllte Erdäpfelschnitte mit Dip (VN)/GF"
+        "1: Fisolentopf mit Knödeln/Wedges (VN/GF)"
       ],
-      "menu_source": "https://www.evinaturkost.eu/wp-content/uploads/2026/12/Menueplan.png",
+      "menu_source": "https://www.evinaturkost.eu/",
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
@@ -95,17 +95,15 @@
       "url": "https://www.hoppala.co.at/menueplan/",
       "hint": "Menüplan",
       "menus": {
-        "2026-12-22": [
-          "Herzhafter Stefanibraten mit Gemüse gefüllt dazu hausgemachtes Kartoffelpürree und Salat",
-          "Mil: Schweinsrückensteak vom Grill mit gebackenen Kartoffelecken, Pfeffersaucerl & Speckfisolen"
+        "2026-12-23": [
+          "Schweinsrückensteak vom Grill mit gebackenen Kartoffelecken, Pfeffersaucerl & Speckfisolen"
         ]
       },
       "price": "",
       "today_menu": [
-        "Herzhafter Stefanibraten mit Gemüse gefüllt dazu hausgemachtes Kartoffelpürree und Salat",
-        "Mil: Schweinsrückensteak vom Grill mit gebackenen Kartoffelecken, Pfeffersaucerl & Speckfisolen"
+        "Schweinsrückensteak vom Grill mit gebackenen Kartoffelecken, Pfeffersaucerl & Speckfisolen"
       ],
-      "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw52-819x1024.jpg",
+      "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw52.jpg",
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
@@ -116,17 +114,21 @@
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
       "menus": {
-        "2026-12-22": [
-          "Pilzrahmsuppe",
-          "Rinderbraten mit Wurzelsud, Serviettenknödel und Kohlsprosse",
-          "Gemüse-Rösti mit Paradeiser-Zucchini Ragout"
+        "2026-12-23": [
+          "Topfenfruchtschnitte von der Konditorei Raimitz",
+          "A,C,G Paprika-Paradeiser Suppe",
+          "gebackenes Landhendl mit Erdäpfel-Vogerlsalat",
+          "Pilz-Lasagne mit Mozzarella und Rucola",
+          "saftiger Brownie"
         ]
       },
       "price": "",
       "today_menu": [
-        "Pilzrahmsuppe",
-        "Rinderbraten mit Wurzelsud, Serviettenknödel und Kohlsprosse",
-        "Gemüse-Rösti mit Paradeiser-Zucchini Ragout"
+        "Topfenfruchtschnitte von der Konditorei Raimitz",
+        "A,C,G Paprika-Paradeiser Suppe",
+        "gebackenes Landhendl mit Erdäpfel-Vogerlsalat",
+        "Pilz-Lasagne mit Mozzarella und Rucola",
+        "saftiger Brownie"
       ],
       "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW52_1.pdf",
       "mode": "weekly_fallback",
@@ -139,7 +141,7 @@
       "url": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-22": [
+        "2026-12-23": [
           "1: ",
           "2: "
         ]
@@ -179,15 +181,15 @@
       "url": "https://truckfouryou.at/schmids-speisen-getraenke/",
       "hint": "Pop-up",
       "menus": {
-        "2026-12-22": [
-          "1: Paprikahuhn mit Nudeln und Sauerrahm",
-          "2: Veganes Bulgur-Gemüse-Risotto"
+        "2026-12-23": [
+          "1: Schmids-Grillspieß vom Schweinsfilet mit Folienkartoffel und",
+          "2: Halloumi-Grillspieß mit Folienkartoffel und Dip"
         ]
       },
       "price": "",
       "today_menu": [
-        "1: Paprikahuhn mit Nudeln und Sauerrahm",
-        "2: Veganes Bulgur-Gemüse-Risotto"
+        "1: Schmids-Grillspieß vom Schweinsfilet mit Folienkartoffel und",
+        "2: Halloumi-Grillspieß mit Folienkartoffel und Dip"
       ],
       "menu_source": "https://truckfouryou.at/schmids-speisen-getraenke/",
       "mode": "daily",
@@ -200,15 +202,15 @@
       "url": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
       "hint": "PDF",
       "menus": {
-        "2026-12-22": [
-          "Erdäpfelcremesuppe",
-          "Schinkenfleckerl, Kräuter Dip (Menü € 13,80)"
+        "2026-12-23": [
+          "Klare Rindsuppe Nudeln",
+          "Rinderragout „ Jäger Art „, Erdäpfelknödel (Menü € 13,80)"
         ]
       },
       "price": "",
       "today_menu": [
-        "Erdäpfelcremesuppe",
-        "Schinkenfleckerl, Kräuter Dip (Menü € 13,80)"
+        "Klare Rindsuppe Nudeln",
+        "Rinderragout „ Jäger Art „, Erdäpfelknödel (Menü € 13,80)"
       ],
       "menu_source": "https://www.schwarze-kuchl.at/wochenmenue/Wochenmen%C3%BCplan.pdf",
       "mode": "daily",
@@ -221,17 +223,17 @@
       "url": "https://www.wellenspiel.at/",
       "hint": "Tagesteller",
       "menus": {
-        "2026-12-22": [
-          "Lauchcremesuppe",
-          "Gekochtes Rindfleisch mit Cremespinat und Petersilienkartoffel",
-          "Gemüse Kartoffel Pfanne"
+        "2026-12-23": [
+          "Zucchinicremesuppe",
+          "Gebackenes vom Freilandhendl mit Erdäpfel-Vogerlsalat und Kernöl",
+          "Ricotta-Spinat Tortellini mit Brauner Butter und Parmesan"
         ]
       },
       "price": "",
       "today_menu": [
-        "Lauchcremesuppe",
-        "Gekochtes Rindfleisch mit Cremespinat und Petersilienkartoffel",
-        "Gemüse Kartoffel Pfanne"
+        "Zucchinicremesuppe",
+        "Gebackenes vom Freilandhendl mit Erdäpfel-Vogerlsalat und Kernöl",
+        "Ricotta-Spinat Tortellini mit Brauner Butter und Parmesan"
       ],
       "menu_source": "https://www.wellenspiel.at/tagesteller/",
       "mode": "daily",
@@ -244,7 +246,7 @@
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-22": [
+        "2026-12-23": [
           "Überbackene Schinkenfleckerl",
           "Ofenerdäpfel rustikal",
           "Spaghetti Bolognese",
@@ -269,7 +271,7 @@
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-22": [
+        "2026-12-23": [
           "Wochenkarte",
           "Roastbeef",
           "Gebackener Weihnachtskarpfen",
@@ -311,19 +313,19 @@
       "url": "https://www.haileys.at/mittagsmenu/",
       "hint": "PDF",
       "menus": {
-        "2026-12-22": [
-          "Klare Rindsuppe mit Nudeln und Gemüse",
-          "Hühnerroulade „Caprese“",
-          "gefüllt mit Tomaten, Mozzarella und Basilikumpesto, dazu Reis",
-          "Spaghetti Bolognese mit frisch geriebenem Parmesan"
+        "2026-12-23": [
+          "Hokkaido-Kürbiscremesuppe mit Ingwer",
+          "Gebackene Variation aus Schnitzel, Cordon bleu und",
+          "Backhendl dazu Petersilienkartoffeln und Reis",
+          "Geröstete Semmelknödel mit Ei, dazu Salat"
         ]
       },
       "price": "",
       "today_menu": [
-        "Klare Rindsuppe mit Nudeln und Gemüse",
-        "Hühnerroulade „Caprese“",
-        "gefüllt mit Tomaten, Mozzarella und Basilikumpesto, dazu Reis",
-        "Spaghetti Bolognese mit frisch geriebenem Parmesan"
+        "Hokkaido-Kürbiscremesuppe mit Ingwer",
+        "Gebackene Variation aus Schnitzel, Cordon bleu und",
+        "Backhendl dazu Petersilienkartoffeln und Reis",
+        "Geröstete Semmelknödel mit Ei, dazu Salat"
       ],
       "menu_source": "https://www.haileys.at/wp-content/uploads/2026/12/achmet-7b56e6c6ee1d4ff22666.pdf",
       "mode": "daily",
@@ -336,17 +338,17 @@
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-22": [
-          "Brokkolicremesuppe",
-          "Wiener Schnitzel vom Huhn mit Erdäpfelsalat",
-          "Vegane Nuggets mit Pommes und Chili-Dip"
+        "2026-12-23": [
+          "Leberknödelsuppe",
+          "Rindsgulasch mit Nockerl",
+          "Pinsa mit Grillgemüse und Mozzarella"
         ]
       },
       "price": "",
       "today_menu": [
-        "Brokkolicremesuppe",
-        "Wiener Schnitzel vom Huhn mit Erdäpfelsalat",
-        "Vegane Nuggets mit Pommes und Chili-Dip"
+        "Leberknödelsuppe",
+        "Rindsgulasch mit Nockerl",
+        "Pinsa mit Grillgemüse und Mozzarella"
       ],
       "menu_source": "https://www.wachaublick.at/userdata/8210/uploads/Speisekarten/Wochenkarten/211226_A4.pdf",
       "mode": "weekly_fallback",

@@ -1,21 +1,21 @@
 {
-  "generated_at": "24.12.2026 10:56 Europe/Vienna",
-  "date": "2026-12-24",
+  "generated_at": "25.12.2026 10:52 Europe/Vienna",
+  "date": "2026-12-25",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
       "menus": {
-        "2026-12-24": [
+        "2026-12-25": [
           "Tagessuppe",
-          "Gebackener Fisch mit Erdäpfelsalat, in"
+          "Christtag Ee"
         ]
       },
       "price": "",
       "today_menu": [
         "Tagessuppe",
-        "Gebackener Fisch mit Erdäpfelsalat, in"
+        "Christtag Ee"
       ],
       "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW52-724x1024.jpg",
       "mode": "daily",
@@ -30,18 +30,18 @@
       "menus": {},
       "price": "",
       "today_menu": [],
-      "menu_source": "https://genussspiel.at/",
+      "menu_source": "https://genussspiel.at/wochenkarte/",
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "note": "Gedruckter Zeitraum None gilt nicht fuer heute"
     },
     {
       "name": "2Stein",
       "url": "https://harrytogo.at/2stein/mittagsmenue/",
       "hint": "HTML",
       "menus": {
-        "2026-12-24": [
+        "2026-12-25": [
           "Suppe: Kürbiscremesuppe",
           "1: Rindsragout mit Serviettenknödel",
           "2: Gebackenes Gemüse mit Erdäpfelsalat und Sauce Tartare (vegetarisch)",
@@ -79,13 +79,13 @@
       "url": "https://www.hoppala.co.at/menueplan/",
       "hint": "Menüplan",
       "menus": {
-        "2026-12-24": [
-          "Gebackenes Hühnerschnitzerl mit Butterreis und Kartoffelsalat"
+        "2026-12-25": [
+          "Geschlossen / Feiertag"
         ]
       },
       "price": "",
       "today_menu": [
-        "Gebackenes Hühnerschnitzerl mit Butterreis und Kartoffelsalat"
+        "Geschlossen / Feiertag"
       ],
       "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw52.jpg",
       "mode": "weekly_fallback",
@@ -98,15 +98,13 @@
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
       "menus": {
-        "2026-12-24": [
-          "Markt.Spiel Team",
-          "wünscht Ihnen Frohe Weihnachten"
+        "2026-12-25": [
+          "Geschlossen / Feiertag"
         ]
       },
       "price": "",
       "today_menu": [
-        "Markt.Spiel Team",
-        "wünscht Ihnen Frohe Weihnachten"
+        "Geschlossen / Feiertag"
       ],
       "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW52_1.pdf",
       "mode": "weekly_fallback",
@@ -157,22 +155,14 @@
       "name": "Schwarze Kuchl",
       "url": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
       "hint": "PDF",
-      "menus": {
-        "2026-12-24": [
-          "Heute Haben wir unser",
-          "Wirtshaus bis 14:00, Geöffnet, Wir haben wieder ab, Montag den 28. Dezember, 10:00 Uhr für Sie geöffnet ! (Menü € 13,80)"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Heute Haben wir unser",
-        "Wirtshaus bis 14:00, Geöffnet, Wir haben wieder ab, Montag den 28. Dezember, 10:00 Uhr für Sie geöffnet ! (Menü € 13,80)"
-      ],
-      "menu_source": "https://www.schwarze-kuchl.at/wochenmenue/Wochenmen%C3%BCplan.pdf",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.schwarze-kuchl.at/schwarze-kuchl-krems-fussgaengerzone-wochenmenueplan/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
     },
     {
       "name": "Wellenspiel Donau",
@@ -181,18 +171,18 @@
       "menus": {},
       "price": "",
       "today_menu": [],
-      "menu_source": "https://www.wellenspiel.at/",
+      "menu_source": "https://www.wellenspiel.at/tagesteller/",
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "note": "Heutiger Tagesabschnitt nicht lesbar"
     },
     {
       "name": "Wohnzimmer",
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-24": [
+        "2026-12-25": [
           "Überbackene Schinkenfleckerl",
           "Ofenerdäpfel rustikal",
           "Spaghetti Bolognese",
@@ -217,7 +207,7 @@
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-24": [
+        "2026-12-25": [
           "Wochenkarte",
           "Roastbeef",
           "Gebackener Weihnachtskarpfen",
@@ -258,35 +248,27 @@
       "name": "Haileys",
       "url": "https://www.haileys.at/mittagsmenu/",
       "hint": "PDF",
-      "menus": {
-        "2026-12-24": [
-          "Geschlossen / Feiertag"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Geschlossen / Feiertag"
-      ],
-      "menu_source": "https://www.haileys.at/wp-content/uploads/2026/12/achmet-7b56e6c6ee1d4ff22666.pdf",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.haileys.at/mittagsmenu/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Wachaublick Mirador",
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-24": [
-          "Das Wachaublick-Team wünscht frohe Weihnachten!",
-          "Auch wir verbringen den Tag mit unseren Liebsten."
+        "2026-12-25": [
+          "Geschlossen / Feiertag"
         ]
       },
       "price": "",
       "today_menu": [
-        "Das Wachaublick-Team wünscht frohe Weihnachten!",
-        "Auch wir verbringen den Tag mit unseren Liebsten."
+        "Geschlossen / Feiertag"
       ],
       "menu_source": "https://www.wachaublick.at/userdata/8210/uploads/Speisekarten/Wochenkarten/211226_A4.pdf",
       "mode": "weekly_fallback",

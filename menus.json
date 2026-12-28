@@ -1,23 +1,23 @@
 {
-  "generated_at": "25.12.2026 10:52 Europe/Vienna",
-  "date": "2026-12-25",
+  "generated_at": "28.12.2026 10:08 Europe/Vienna",
+  "date": "2026-12-28",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
       "menus": {
-        "2026-12-25": [
+        "2026-12-28": [
           "Tagessuppe",
-          "Christtag Ee"
+          "Erdäpfelgulasch mit Gebäck 00 En"
         ]
       },
       "price": "",
       "today_menu": [
         "Tagessuppe",
-        "Christtag Ee"
+        "Erdäpfelgulasch mit Gebäck 00 En"
       ],
-      "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW52-724x1024.jpg",
+      "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW1-724x1024.jpg",
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
@@ -41,19 +41,15 @@
       "url": "https://harrytogo.at/2stein/mittagsmenue/",
       "hint": "HTML",
       "menus": {
-        "2026-12-25": [
-          "Suppe: Kürbiscremesuppe",
-          "1: Rindsragout mit Serviettenknödel",
-          "2: Gebackenes Gemüse mit Erdäpfelsalat und Sauce Tartare (vegetarisch)",
-          "3: CRUNCHY TOFU BOWL"
+        "2026-12-28": [
+          "1: Tiroler Gröstl mit Spiegelei und Speckkraut",
+          "2: Kürbisstrudel mit Blattsalat und Kräuterdip (vegetarisch)"
         ]
       },
       "price": "",
       "today_menu": [
-        "Suppe: Kürbiscremesuppe",
-        "1: Rindsragout mit Serviettenknödel",
-        "2: Gebackenes Gemüse mit Erdäpfelsalat und Sauce Tartare (vegetarisch)",
-        "3: CRUNCHY TOFU BOWL"
+        "1: Tiroler Gröstl mit Spiegelei und Speckkraut",
+        "2: Kürbisstrudel mit Blattsalat und Kräuterdip (vegetarisch)"
       ],
       "menu_source": "https://harrytogo.at/2stein/mittagsmenue/",
       "mode": "daily_undated",
@@ -65,49 +61,53 @@
       "name": "Evi Naturkost",
       "url": "https://www.evinaturkost.eu/",
       "hint": "HTML",
+      "menus": {
+        "2026-12-28": [
+          "1: Käse-Hirsetaler mit Ofengemüse GF"
+        ]
+      },
+      "price": "",
+      "today_menu": [
+        "1: Käse-Hirsetaler mit Ofengemüse GF"
+      ],
+      "menu_source": "https://www.evinaturkost.eu/wp-content/uploads/2026/12/Menueplan-12.jpg",
+      "mode": "daily",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
+    },
+    {
+      "name": "Hoppala",
+      "url": "https://www.hoppala.co.at/menueplan/",
+      "hint": "Menüplan",
       "menus": {},
       "price": "",
       "today_menu": [],
-      "menu_source": "https://www.evinaturkost.eu/",
+      "menu_source": "https://www.hoppala.co.at/menueplan/",
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
       "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
-      "name": "Hoppala",
-      "url": "https://www.hoppala.co.at/menueplan/",
-      "hint": "Menüplan",
-      "menus": {
-        "2026-12-25": [
-          "Geschlossen / Feiertag"
-        ]
-      },
-      "price": "",
-      "today_menu": [
-        "Geschlossen / Feiertag"
-      ],
-      "menu_source": "https://www.hoppala.co.at/wp-content/uploads/2026/10/kw52.jpg",
-      "mode": "weekly_fallback",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
-    },
-    {
       "name": "Markt.Spiel",
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
       "menus": {
-        "2026-12-25": [
-          "Geschlossen / Feiertag"
+        "2026-12-28": [
+          "11:30 – 14:00",
+          "A la carte",
+          "Zur Speisekarte"
         ]
       },
       "price": "",
       "today_menu": [
-        "Geschlossen / Feiertag"
+        "11:30 – 14:00",
+        "A la carte",
+        "Zur Speisekarte"
       ],
-      "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW52_1.pdf",
-      "mode": "weekly_fallback",
+      "menu_source": "https://www.markt-spiel.at/",
+      "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
       "note": "Tagesmenue-Kandidat; bitte pruefen"
@@ -168,21 +168,29 @@
       "name": "Wellenspiel Donau",
       "url": "https://www.wellenspiel.at/",
       "hint": "Tagesteller",
-      "menus": {},
+      "menus": {
+        "2026-12-28": [
+          "Brokkolicremesuppe Wienerschnitzel vom Schweinerücken mit Petersilienkartoffel und Blattsalat",
+          "Spaghetti ai Funghi"
+        ]
+      },
       "price": "",
-      "today_menu": [],
+      "today_menu": [
+        "Brokkolicremesuppe Wienerschnitzel vom Schweinerücken mit Petersilienkartoffel und Blattsalat",
+        "Spaghetti ai Funghi"
+      ],
       "menu_source": "https://www.wellenspiel.at/tagesteller/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Heutiger Tagesabschnitt nicht lesbar"
+      "mode": "daily",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Wohnzimmer",
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-25": [
+        "2026-12-28": [
           "Überbackene Schinkenfleckerl",
           "Ofenerdäpfel rustikal",
           "Spaghetti Bolognese",
@@ -207,7 +215,7 @@
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-25": [
+        "2026-12-28": [
           "Wochenkarte",
           "Roastbeef",
           "Gebackener Weihnachtskarpfen",
@@ -262,15 +270,19 @@
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-25": [
-          "Geschlossen / Feiertag"
+        "2026-12-28": [
+          "Frittatensuppe",
+          "Reisfleisch mit Blattsalat",
+          "Eiernockerl mit Blattsalat"
         ]
       },
       "price": "",
       "today_menu": [
-        "Geschlossen / Feiertag"
+        "Frittatensuppe",
+        "Reisfleisch mit Blattsalat",
+        "Eiernockerl mit Blattsalat"
       ],
-      "menu_source": "https://www.wachaublick.at/userdata/8210/uploads/Speisekarten/Wochenkarten/211226_A4.pdf",
+      "menu_source": "https://www.wachaublick.at/userdata/8210/uploads/Speisekarten/Wochenkarten/Dezember_2026/281226_A4_1.pdf",
       "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",

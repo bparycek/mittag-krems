@@ -1,21 +1,21 @@
 {
-  "generated_at": "28.12.2026 10:08 Europe/Vienna",
-  "date": "2026-12-28",
+  "generated_at": "29.12.2026 10:00 Europe/Vienna",
+  "date": "2026-12-29",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
       "menus": {
-        "2026-12-28": [
+        "2026-12-29": [
           "Tagessuppe",
-          "Erdäpfelgulasch mit Gebäck 00 En"
+          "Faschierter Braten mit Erdäpfelpürree und Salat"
         ]
       },
       "price": "",
       "today_menu": [
         "Tagessuppe",
-        "Erdäpfelgulasch mit Gebäck 00 En"
+        "Faschierter Braten mit Erdäpfelpürree und Salat"
       ],
       "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW1-724x1024.jpg",
       "mode": "daily",
@@ -41,15 +41,15 @@
       "url": "https://harrytogo.at/2stein/mittagsmenue/",
       "hint": "HTML",
       "menus": {
-        "2026-12-28": [
-          "1: Tiroler Gröstl mit Spiegelei und Speckkraut",
-          "2: Kürbisstrudel mit Blattsalat und Kräuterdip (vegetarisch)"
+        "2026-12-29": [
+          "1: Chicken Caprese Burger mit gebratenem Hühnerfleisch, Mozzarella, Pesto, Rucola und Paradeisern, dazu Pommes frites",
+          "2: FALAFEL BOWL"
         ]
       },
       "price": "",
       "today_menu": [
-        "1: Tiroler Gröstl mit Spiegelei und Speckkraut",
-        "2: Kürbisstrudel mit Blattsalat und Kräuterdip (vegetarisch)"
+        "1: Chicken Caprese Burger mit gebratenem Hühnerfleisch, Mozzarella, Pesto, Rucola und Paradeisern, dazu Pommes frites",
+        "2: FALAFEL BOWL"
       ],
       "menu_source": "https://harrytogo.at/2stein/mittagsmenue/",
       "mode": "daily_undated",
@@ -62,13 +62,15 @@
       "url": "https://www.evinaturkost.eu/",
       "hint": "HTML",
       "menus": {
-        "2026-12-28": [
-          "1: Käse-Hirsetaler mit Ofengemüse GF"
+        "2026-12-29": [
+          "1: Uberbackenes Nudelgratin mit Dip",
+          "2: Gemüsegulasch mit Wedges VN/GF"
         ]
       },
       "price": "",
       "today_menu": [
-        "1: Käse-Hirsetaler mit Ofengemüse GF"
+        "1: Uberbackenes Nudelgratin mit Dip",
+        "2: Gemüsegulasch mit Wedges VN/GF"
       ],
       "menu_source": "https://www.evinaturkost.eu/wp-content/uploads/2026/12/Menueplan-12.jpg",
       "mode": "daily",
@@ -94,20 +96,22 @@
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
       "menus": {
-        "2026-12-28": [
-          "11:30 – 14:00",
-          "A la carte",
-          "Zur Speisekarte"
+        "2026-12-29": [
+          "Kürbiscremesuppe mit Kürbiskernöl",
+          "Fiakergulasch Landbrot",
+          "Käsespätzle mit Blattsalat",
+          "Topfenfruchtschnitte"
         ]
       },
       "price": "",
       "today_menu": [
-        "11:30 – 14:00",
-        "A la carte",
-        "Zur Speisekarte"
+        "Kürbiscremesuppe mit Kürbiskernöl",
+        "Fiakergulasch Landbrot",
+        "Käsespätzle mit Blattsalat",
+        "Topfenfruchtschnitte"
       ],
-      "menu_source": "https://www.markt-spiel.at/",
-      "mode": "daily",
+      "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW53.pdf",
+      "mode": "weekly_fallback",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
       "note": "Tagesmenue-Kandidat; bitte pruefen"
@@ -169,15 +173,15 @@
       "url": "https://www.wellenspiel.at/",
       "hint": "Tagesteller",
       "menus": {
-        "2026-12-28": [
-          "Brokkolicremesuppe Wienerschnitzel vom Schweinerücken mit Petersilienkartoffel und Blattsalat",
-          "Spaghetti ai Funghi"
+        "2026-12-29": [
+          "Gemüsecremesuppe Faschierte Laibchen mit Zwiebelsauce und Butterreis",
+          "Cremiger Polenta mit Käse überbackenen Gemüse"
         ]
       },
       "price": "",
       "today_menu": [
-        "Brokkolicremesuppe Wienerschnitzel vom Schweinerücken mit Petersilienkartoffel und Blattsalat",
-        "Spaghetti ai Funghi"
+        "Gemüsecremesuppe Faschierte Laibchen mit Zwiebelsauce und Butterreis",
+        "Cremiger Polenta mit Käse überbackenen Gemüse"
       ],
       "menu_source": "https://www.wellenspiel.at/tagesteller/",
       "mode": "daily",
@@ -190,7 +194,7 @@
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-28": [
+        "2026-12-29": [
           "Überbackene Schinkenfleckerl",
           "Ofenerdäpfel rustikal",
           "Spaghetti Bolognese",
@@ -215,7 +219,7 @@
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-28": [
+        "2026-12-29": [
           "Wochenkarte",
           "Roastbeef",
           "Gebackener Weihnachtskarpfen",
@@ -270,17 +274,17 @@
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-28": [
-          "Frittatensuppe",
-          "Reisfleisch mit Blattsalat",
-          "Eiernockerl mit Blattsalat"
+        "2026-12-29": [
+          "Knoblauchrahmsuppe",
+          "Wiener Schnitzel vom Schwein mit Erdäpfelsalat",
+          "Rahmgemüse mit Rösti"
         ]
       },
       "price": "",
       "today_menu": [
-        "Frittatensuppe",
-        "Reisfleisch mit Blattsalat",
-        "Eiernockerl mit Blattsalat"
+        "Knoblauchrahmsuppe",
+        "Wiener Schnitzel vom Schwein mit Erdäpfelsalat",
+        "Rahmgemüse mit Rösti"
       ],
       "menu_source": "https://www.wachaublick.at/userdata/8210/uploads/Speisekarten/Wochenkarten/Dezember_2026/281226_A4_1.pdf",
       "mode": "weekly_fallback",

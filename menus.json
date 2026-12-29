@@ -1,5 +1,5 @@
 {
-  "generated_at": "29.12.2026 10:00 Europe/Vienna",
+  "generated_at": "29.12.2026 10:57 Europe/Vienna",
   "date": "2026-12-29",
   "restaurants": [
     {
@@ -30,11 +30,11 @@
       "menus": {},
       "price": "",
       "today_menu": [],
-      "menu_source": "https://genussspiel.at/wochenkarte/",
+      "menu_source": "https://genussspiel.at/",
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Gedruckter Zeitraum None gilt nicht fuer heute"
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "2Stein",
@@ -187,7 +187,7 @@
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "note": "Aus Abruf von 29.12.2026 10:00 Europe/Vienna uebernommen (Quelle diesmal nicht erreichbar)"
     },
     {
       "name": "Wohnzimmer",

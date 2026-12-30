@@ -1,21 +1,21 @@
 {
-  "generated_at": "29.12.2026 10:57 Europe/Vienna",
-  "date": "2026-12-29",
+  "generated_at": "30.12.2026 10:54 Europe/Vienna",
+  "date": "2026-12-30",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
       "menus": {
-        "2026-12-29": [
+        "2026-12-30": [
           "Tagessuppe",
-          "Faschierter Braten mit Erdäpfelpürree und Salat"
+          "Gekochtes Geselchtes mit Linsen und Knödel"
         ]
       },
       "price": "",
       "today_menu": [
         "Tagessuppe",
-        "Faschierter Braten mit Erdäpfelpürree und Salat"
+        "Gekochtes Geselchtes mit Linsen und Knödel"
       ],
       "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW1-724x1024.jpg",
       "mode": "daily",
@@ -30,18 +30,18 @@
       "menus": {},
       "price": "",
       "today_menu": [],
-      "menu_source": "https://genussspiel.at/",
+      "menu_source": "https://genussspiel.at/wochenkarte/",
       "mode": "not_available",
       "status": "manual_check",
       "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "note": "Gedruckter Zeitraum None gilt nicht fuer heute"
     },
     {
       "name": "2Stein",
       "url": "https://harrytogo.at/2stein/mittagsmenue/",
       "hint": "HTML",
       "menus": {
-        "2026-12-29": [
+        "2026-12-30": [
           "1: Chicken Caprese Burger mit gebratenem Hühnerfleisch, Mozzarella, Pesto, Rucola und Paradeisern, dazu Pommes frites",
           "2: FALAFEL BOWL"
         ]
@@ -62,17 +62,17 @@
       "url": "https://www.evinaturkost.eu/",
       "hint": "HTML",
       "menus": {
-        "2026-12-29": [
-          "1: Uberbackenes Nudelgratin mit Dip",
-          "2: Gemüsegulasch mit Wedges VN/GF"
+        "2026-12-30": [
+          "1: Asia-Wok Pfanne mit Duftreis VN/GF",
+          "2: Dinkel-Erdäpfel-Gemüsestrudel mit Rotkraut WF"
         ]
       },
       "price": "",
       "today_menu": [
-        "1: Uberbackenes Nudelgratin mit Dip",
-        "2: Gemüsegulasch mit Wedges VN/GF"
+        "1: Asia-Wok Pfanne mit Duftreis VN/GF",
+        "2: Dinkel-Erdäpfel-Gemüsestrudel mit Rotkraut WF"
       ],
-      "menu_source": "https://www.evinaturkost.eu/wp-content/uploads/2026/12/Menueplan-12.jpg",
+      "menu_source": "https://www.evinaturkost.eu/",
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
@@ -96,19 +96,19 @@
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
       "menus": {
-        "2026-12-29": [
-          "Kürbiscremesuppe mit Kürbiskernöl",
-          "Fiakergulasch Landbrot",
-          "Käsespätzle mit Blattsalat",
-          "Topfenfruchtschnitte"
+        "2026-12-30": [
+          "Kokos Fischsuppe",
+          "gebackenes Landhendl mit Erdäpfel-Vogerlsalat",
+          "Schupfnudel-Gemüse-Pfanne Kräuterdip",
+          "saftiger Brownie"
         ]
       },
       "price": "",
       "today_menu": [
-        "Kürbiscremesuppe mit Kürbiskernöl",
-        "Fiakergulasch Landbrot",
-        "Käsespätzle mit Blattsalat",
-        "Topfenfruchtschnitte"
+        "Kokos Fischsuppe",
+        "gebackenes Landhendl mit Erdäpfel-Vogerlsalat",
+        "Schupfnudel-Gemüse-Pfanne Kräuterdip",
+        "saftiger Brownie"
       ],
       "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW53.pdf",
       "mode": "weekly_fallback",
@@ -120,14 +120,24 @@
       "name": "Poldi Fitzka",
       "url": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
       "hint": "Wochenkarte",
-      "menus": {},
+      "menus": {
+        "2026-12-30": [
+          "1: ",
+          "2: ",
+          "Wochengericht: Gegrillte Forelle, Mandelbutter, Petersilienerdäpfel, Blattsalat"
+        ]
+      },
       "price": "",
-      "today_menu": [],
+      "today_menu": [
+        "1: ",
+        "2: ",
+        "Wochengericht: Gegrillte Forelle, Mandelbutter, Petersilienerdäpfel, Blattsalat"
+      ],
       "menu_source": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
-      "mode": "not_available",
-      "status": "manual_check",
-      "freshness": "not_verified",
-      "note": "Kein aktuelles Tagesmenue erkannt"
+      "mode": "daily",
+      "status": "extracted_unverified",
+      "freshness": "current_week_evidence",
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Salzstadl",
@@ -179,28 +189,28 @@
       "url": "https://www.wellenspiel.at/",
       "hint": "Tagesteller",
       "menus": {
-        "2026-12-29": [
-          "Gemüsecremesuppe Faschierte Laibchen mit Zwiebelsauce und Butterreis",
-          "Cremiger Polenta mit Käse überbackenen Gemüse"
+        "2026-12-30": [
+          "Tomatencremesuppe Gebackenes vom Freilandhendl mit Erdäpfel-Vogerlsalat und Kernöl",
+          "Geröstete Knödel mit Blattsalat"
         ]
       },
       "price": "",
       "today_menu": [
-        "Gemüsecremesuppe Faschierte Laibchen mit Zwiebelsauce und Butterreis",
-        "Cremiger Polenta mit Käse überbackenen Gemüse"
+        "Tomatencremesuppe Gebackenes vom Freilandhendl mit Erdäpfel-Vogerlsalat und Kernöl",
+        "Geröstete Knödel mit Blattsalat"
       ],
       "menu_source": "https://www.wellenspiel.at/tagesteller/",
       "mode": "daily",
       "status": "extracted_unverified",
       "freshness": "current_week_evidence",
-      "note": "Aus Abruf von 29.12.2026 10:00 Europe/Vienna uebernommen (Quelle diesmal nicht erreichbar)"
+      "note": "Tagesmenue-Kandidat; bitte pruefen"
     },
     {
       "name": "Wohnzimmer",
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-29": [
+        "2026-12-30": [
           "Überbackene Schinkenfleckerl",
           "Ofenerdäpfel rustikal",
           "Spaghetti Bolognese",
@@ -225,7 +235,7 @@
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-29": [
+        "2026-12-30": [
           "Wochenkarte",
           "Roastbeef",
           "Gebackener Weihnachtskarpfen",
@@ -280,17 +290,17 @@
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-29": [
-          "Knoblauchrahmsuppe",
-          "Wiener Schnitzel vom Schwein mit Erdäpfelsalat",
-          "Rahmgemüse mit Rösti"
+        "2026-12-30": [
+          "Klare Gemüsesuppe mit Eistich",
+          "Grammelknödel mit Sauerkraut",
+          "Penne Pomodoro mit Salat"
         ]
       },
       "price": "",
       "today_menu": [
-        "Knoblauchrahmsuppe",
-        "Wiener Schnitzel vom Schwein mit Erdäpfelsalat",
-        "Rahmgemüse mit Rösti"
+        "Klare Gemüsesuppe mit Eistich",
+        "Grammelknödel mit Sauerkraut",
+        "Penne Pomodoro mit Salat"
       ],
       "menu_source": "https://www.wachaublick.at/userdata/8210/uploads/Speisekarten/Wochenkarten/Dezember_2026/281226_A4_1.pdf",
       "mode": "weekly_fallback",

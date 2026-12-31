@@ -1,21 +1,21 @@
 {
-  "generated_at": "30.12.2026 10:54 Europe/Vienna",
-  "date": "2026-12-30",
+  "generated_at": "31.12.2026 10:55 Europe/Vienna",
+  "date": "2026-12-31",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
       "menus": {
-        "2026-12-30": [
+        "2026-12-31": [
           "Tagessuppe",
-          "Gekochtes Geselchtes mit Linsen und Knödel"
+          "Steirisches Wurzelfleisch mit Salzerdäpfel"
         ]
       },
       "price": "",
       "today_menu": [
         "Tagessuppe",
-        "Gekochtes Geselchtes mit Linsen und Knödel"
+        "Steirisches Wurzelfleisch mit Salzerdäpfel"
       ],
       "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW1-724x1024.jpg",
       "mode": "daily",
@@ -40,43 +40,27 @@
       "name": "2Stein",
       "url": "https://harrytogo.at/2stein/mittagsmenue/",
       "hint": "HTML",
-      "menus": {
-        "2026-12-30": [
-          "1: Chicken Caprese Burger mit gebratenem Hühnerfleisch, Mozzarella, Pesto, Rucola und Paradeisern, dazu Pommes frites",
-          "2: FALAFEL BOWL"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "1: Chicken Caprese Burger mit gebratenem Hühnerfleisch, Mozzarella, Pesto, Rucola und Paradeisern, dazu Pommes frites",
-        "2: FALAFEL BOWL"
-      ],
+      "today_menu": [],
       "menu_source": "https://harrytogo.at/2stein/mittagsmenue/",
-      "mode": "daily_undated",
-      "status": "extracted_unverified",
-      "freshness": "page_says_current",
-      "note": "Aktueller Speiseplan laut Webseite (ohne Datumsangabe); bitte pruefen"
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Mittagsmenue-Tabelle nicht gefunden"
     },
     {
       "name": "Evi Naturkost",
       "url": "https://www.evinaturkost.eu/",
       "hint": "HTML",
-      "menus": {
-        "2026-12-30": [
-          "1: Asia-Wok Pfanne mit Duftreis VN/GF",
-          "2: Dinkel-Erdäpfel-Gemüsestrudel mit Rotkraut WF"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "1: Asia-Wok Pfanne mit Duftreis VN/GF",
-        "2: Dinkel-Erdäpfel-Gemüsestrudel mit Rotkraut WF"
-      ],
+      "today_menu": [],
       "menu_source": "https://www.evinaturkost.eu/",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Hoppala",
@@ -95,33 +79,21 @@
       "name": "Markt.Spiel",
       "url": "https://www.markt-spiel.at/",
       "hint": "Quick-Menü",
-      "menus": {
-        "2026-12-30": [
-          "Kokos Fischsuppe",
-          "gebackenes Landhendl mit Erdäpfel-Vogerlsalat",
-          "Schupfnudel-Gemüse-Pfanne Kräuterdip",
-          "saftiger Brownie"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Kokos Fischsuppe",
-        "gebackenes Landhendl mit Erdäpfel-Vogerlsalat",
-        "Schupfnudel-Gemüse-Pfanne Kräuterdip",
-        "saftiger Brownie"
-      ],
-      "menu_source": "https://www.markt-spiel.at/wp-content/uploads/2026/12/Quickmenue-KW53.pdf",
-      "mode": "weekly_fallback",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.markt-spiel.at/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Poldi Fitzka",
       "url": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-30": [
+        "2026-12-31": [
           "1: ",
           "2: ",
           "Wochengericht: Gegrillte Forelle, Mandelbutter, Petersilienerdäpfel, Blattsalat"
@@ -143,20 +115,14 @@
       "name": "Salzstadl",
       "url": "https://salzstadl.at/speisen/",
       "hint": "Zum Wochenmenü",
-      "menus": {
-        "2026-12-30": [
-          "Ruhetag - heute geschlossen"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Ruhetag - heute geschlossen"
-      ],
+      "today_menu": [],
       "menu_source": "https://salzstadl.at/speisen/",
-      "mode": "closed",
-      "status": "closed",
-      "freshness": "opening_hours",
-      "note": "Laut Oeffnungszeiten Ruhetag"
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Schmids",
@@ -189,15 +155,15 @@
       "url": "https://www.wellenspiel.at/",
       "hint": "Tagesteller",
       "menus": {
-        "2026-12-30": [
-          "Tomatencremesuppe Gebackenes vom Freilandhendl mit Erdäpfel-Vogerlsalat und Kernöl",
-          "Geröstete Knödel mit Blattsalat"
+        "2026-12-31": [
+          "Rinderkraftbrühe mit Griesknödel Szegediner Gulasch mit Serviettenknödel",
+          "Cremige Käsespätzle mit Krautsalat"
         ]
       },
       "price": "",
       "today_menu": [
-        "Tomatencremesuppe Gebackenes vom Freilandhendl mit Erdäpfel-Vogerlsalat und Kernöl",
-        "Geröstete Knödel mit Blattsalat"
+        "Rinderkraftbrühe mit Griesknödel Szegediner Gulasch mit Serviettenknödel",
+        "Cremige Käsespätzle mit Krautsalat"
       ],
       "menu_source": "https://www.wellenspiel.at/tagesteller/",
       "mode": "daily",
@@ -210,7 +176,7 @@
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-30": [
+        "2026-12-31": [
           "Überbackene Schinkenfleckerl",
           "Ofenerdäpfel rustikal",
           "Spaghetti Bolognese",
@@ -235,7 +201,7 @@
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
       "menus": {
-        "2026-12-30": [
+        "2026-12-31": [
           "Wochenkarte",
           "Roastbeef",
           "Gebackener Weihnachtskarpfen",
@@ -290,17 +256,17 @@
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-30": [
-          "Klare Gemüsesuppe mit Eistich",
-          "Grammelknödel mit Sauerkraut",
-          "Penne Pomodoro mit Salat"
+        "2026-12-31": [
+          "Tomatensuppe mit Reis",
+          "Faschierte Laibchen mit Erdäpfelpüree",
+          "Bunter Salat mit Falafel und Kichererbsen"
         ]
       },
       "price": "",
       "today_menu": [
-        "Klare Gemüsesuppe mit Eistich",
-        "Grammelknödel mit Sauerkraut",
-        "Penne Pomodoro mit Salat"
+        "Tomatensuppe mit Reis",
+        "Faschierte Laibchen mit Erdäpfelpüree",
+        "Bunter Salat mit Falafel und Kichererbsen"
       ],
       "menu_source": "https://www.wachaublick.at/userdata/8210/uploads/Speisekarten/Wochenkarten/Dezember_2026/281226_A4_1.pdf",
       "mode": "weekly_fallback",

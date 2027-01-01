@@ -1,27 +1,19 @@
 {
-  "generated_at": "31.12.2026 10:55 Europe/Vienna",
-  "date": "2026-12-31",
+  "generated_at": "01.01.2027 10:54 Europe/Vienna",
+  "date": "2027-01-01",
   "restaurants": [
     {
       "name": "Ellinger",
       "url": "https://www.fleischer-ellinger.at/menue/",
       "hint": "Bild / Wochenmenü",
-      "menus": {
-        "2026-12-31": [
-          "Tagessuppe",
-          "Steirisches Wurzelfleisch mit Salzerdäpfel"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Tagessuppe",
-        "Steirisches Wurzelfleisch mit Salzerdäpfel"
-      ],
-      "menu_source": "https://www.fleischer-ellinger.at/wp-content/uploads/2026/12/MW1-724x1024.jpg",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "today_menu": [],
+      "menu_source": "https://www.fleischer-ellinger.at/menue/",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Genuss.Spiel Mariandl",
@@ -92,24 +84,14 @@
       "name": "Poldi Fitzka",
       "url": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
       "hint": "Wochenkarte",
-      "menus": {
-        "2026-12-31": [
-          "1: ",
-          "2: ",
-          "Wochengericht: Gegrillte Forelle, Mandelbutter, Petersilienerdäpfel, Blattsalat"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "1: ",
-        "2: ",
-        "Wochengericht: Gegrillte Forelle, Mandelbutter, Petersilienerdäpfel, Blattsalat"
-      ],
+      "today_menu": [],
       "menu_source": "https://harrytogo.at/equipment/wochenkarte-poldi-fitzka/",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Kein aktuelles Tagesmenue erkannt"
     },
     {
       "name": "Salzstadl",
@@ -154,76 +136,40 @@
       "name": "Wellenspiel Donau",
       "url": "https://www.wellenspiel.at/",
       "hint": "Tagesteller",
-      "menus": {
-        "2026-12-31": [
-          "Rinderkraftbrühe mit Griesknödel Szegediner Gulasch mit Serviettenknödel",
-          "Cremige Käsespätzle mit Krautsalat"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Rinderkraftbrühe mit Griesknödel Szegediner Gulasch mit Serviettenknödel",
-        "Cremige Käsespätzle mit Krautsalat"
-      ],
+      "today_menu": [],
       "menu_source": "https://www.wellenspiel.at/tagesteller/",
-      "mode": "daily",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Tagesmenue-Kandidat; bitte pruefen"
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Heutiger Tagesabschnitt nicht lesbar"
     },
     {
       "name": "Wohnzimmer",
       "url": "https://www.wohnzimmer-krems.at/speisekarte",
       "hint": "Zur Wochenkarte",
-      "menus": {
-        "2026-12-31": [
-          "Überbackene Schinkenfleckerl",
-          "Ofenerdäpfel rustikal",
-          "Spaghetti Bolognese",
-          "Schinken-Käse-Toast"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Überbackene Schinkenfleckerl",
-        "Ofenerdäpfel rustikal",
-        "Spaghetti Bolognese",
-        "Schinken-Käse-Toast"
-      ],
-      "menu_source": "https://www.wohnzimmer-krems.at/fileadmin/user_upload/wohnzimmer/Wochenkarten_2026/Wochenkarte_Web_18.12.2026_web.pdf",
-      "mode": "weekly_selection",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Wochenangebot, kein exklusives Tagesmenue"
+      "today_menu": [],
+      "menu_source": "https://www.wohnzimmer-krems.at/speisekarte",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
     },
     {
       "name": "Brauhof",
       "url": "https://www.hofbraeu-am-steinertor.at/speisekarte",
       "hint": "Wochenkarte",
-      "menus": {
-        "2026-12-31": [
-          "Wochenkarte",
-          "Roastbeef",
-          "Gebackener Weihnachtskarpfen",
-          "Schwammerl À La Crème",
-          "Geschmortes Kalbsschulterscherzl",
-          "Cheesecake"
-        ]
-      },
+      "menus": {},
       "price": "",
-      "today_menu": [
-        "Wochenkarte",
-        "Roastbeef",
-        "Gebackener Weihnachtskarpfen",
-        "Schwammerl À La Crème",
-        "Geschmortes Kalbsschulterscherzl",
-        "Cheesecake"
-      ],
-      "menu_source": "https://www.hofbraeu-am-steinertor.at/sites/www.hofbraeu-am-steinertor.at/files/2026-12/Wochenkarte%20HB%2018.12.2026_web.pdf",
-      "mode": "weekly_selection",
-      "status": "extracted_unverified",
-      "freshness": "current_week_evidence",
-      "note": "Wochenangebot, kein exklusives Tagesmenue"
+      "today_menu": [],
+      "menu_source": "https://www.hofbraeu-am-steinertor.at/speisekarte",
+      "mode": "not_available",
+      "status": "manual_check",
+      "freshness": "not_verified",
+      "note": "Keine aktuelle, eindeutig zugeordnete Menuequelle"
     },
     {
       "name": "Mensa Campus Krems",
@@ -256,17 +202,15 @@
       "url": "https://www.mirador-krems.at/restaurants/",
       "hint": "Zur Wochenkarte",
       "menus": {
-        "2026-12-31": [
-          "Tomatensuppe mit Reis",
-          "Faschierte Laibchen mit Erdäpfelpüree",
-          "Bunter Salat mit Falafel und Kichererbsen"
+        "2027-01-01": [
+          "Das Wachaublick-Team wünscht ein frohes neues Jahr!",
+          "Wir haben ab 12 Uhr mit unserer Á la carte-Karte geöffnet."
         ]
       },
       "price": "",
       "today_menu": [
-        "Tomatensuppe mit Reis",
-        "Faschierte Laibchen mit Erdäpfelpüree",
-        "Bunter Salat mit Falafel und Kichererbsen"
+        "Das Wachaublick-Team wünscht ein frohes neues Jahr!",
+        "Wir haben ab 12 Uhr mit unserer Á la carte-Karte geöffnet."
       ],
       "menu_source": "https://www.wachaublick.at/userdata/8210/uploads/Speisekarten/Wochenkarten/Dezember_2026/281226_A4_1.pdf",
       "mode": "weekly_fallback",
